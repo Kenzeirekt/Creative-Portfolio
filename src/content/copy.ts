@@ -14,9 +14,9 @@ export const copy = {
     hint: '+ drag / resize the windows',
     // draggable windows: size = fraction of the character width, at = [x, y] point of the character the window starts on
     windows: [
-      { label: 'face_detail.webp', alt: 'Enlarged detail of the original character: face and hair', size: 0.3, at: [0.49, 0.15] },
-      { label: 'sleeve_detail.webp', alt: 'Enlarged detail of the original character: shoulder and oversized sleeve', size: 0.26, at: [0.75, 0.36] },
-      { label: 'legs_detail.webp', alt: 'Enlarged detail of the original character: trousers and legs', size: 0.24, at: [0.5, 0.58] },
+      { label: 'meme.webp', alt: 'Enlarged detail of the original character: face and hair', size: 0.3, at: [0.49, 0.15] },
+      { label: 'meme.webp', alt: 'Enlarged detail of the original character: shoulder and oversized sleeve', size: 0.26, at: [0.75, 0.36] },
+      { label: 'meme.webp', alt: 'Enlarged detail of the original character: trousers and legs', size: 0.24, at: [0.5, 0.58] },
     ] as { label: string; alt: string; size: number; at: [number, number] }[],
   },
   home: {
