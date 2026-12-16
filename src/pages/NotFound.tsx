@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTitle } from '../hooks/useTitle'
 
 export default function NotFound() {
-  useTitle('404 — Page not found')
+  useTitle({ title: '404 — Page not found', description: 'The requested page could not be found. Return to the Kenzei creative portfolio homepage.' })
   return (
     <section className="blk not-found" data-tone="contact">
       <p className="lab">ERROR 404 / PAGE NOT FOUND</p>
