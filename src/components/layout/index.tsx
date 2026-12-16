@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { nav, site, copy } from '../../content'
 import { IdentityLabel, SocialLinks } from '../common'
+import { ScrollBackground } from './ScrollBackground'
 
 function DesktopNavigation() {
   return <nav className="dnav" aria-label="Main">{nav.map(n => <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => (isActive ? 'on' : '')}>{n.label}</NavLink>)}</nav>
@@ -46,6 +47,6 @@ export function SiteFooter() {
 export function SiteFrame({ children }: { children: ReactNode }) {
   const loc = useLocation()
   useEffect(() => { scrollTo(0, 0) }, [loc.pathname])
-  return <><a className="skip" href="#main">Skip to content</a><div className="frame" aria-hidden="true" /><SiteHeader /><main id="main" key={loc.pathname} className="page">{children}</main><SiteFooter /></>
+  return <><a className="skip" href="#main">Skip to content</a><ScrollBackground /><div className="frame" aria-hidden="true" /><SiteHeader /><main id="main" key={loc.pathname} className="page">{children}</main><SiteFooter /></>
 }
 
