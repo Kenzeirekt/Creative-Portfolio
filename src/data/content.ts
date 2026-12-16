@@ -8,11 +8,11 @@ export interface Work {
   placeholder?: boolean   // true = no real asset yet; shown as a labelled placeholder tile
 }
 export const site = {
-  name: 'KENZEIREKT',
-  titleLines: ['ILLUSTRATION', 'CHARACTER DESIGN'],
+  name: 'KENZEI',
+  titleLines: ['ILLUSTRATION', 'CREATIVE DESIGN'],
   role: 'Digital Artist / Character Designer',
-  intro: 'Welcome to my creative world.',
-  sub: 'Illustration, character design, visual storytelling and creative experimentation.',
+  intro: 'Welcome to my visual playground.',
+  sub: 'Art, character design, creative experimentation, and converging technology.',
   email: '',               // leave empty to hide; no address is invented
   formEndpoint: '',        // e.g. 'https://formspree.io/f/XXXXXXXX' — see README. Empty = form is disabled honestly.
   technicalPortfolio: '',  // optional URL
@@ -63,8 +63,8 @@ export const events: { date: string; title: string; note?: string; placeholder?:
   { date: '[date]', title: '[Event / exhibition / announcement]', note: '[Add details — delete this entry or leave events empty to hide the section.]', placeholder: true },
 ]
 export const bio = [
-  'I’m a digital illustrator and character designer with around six years of experience in character design and artwork, about three of them professional.',
-  'I started on paper — pens, markers, traditional sketching — and moved to digital illustration, working mainly in Clip Studio Paint. My focus is anime and manga-inspired artwork, original characters and visual storytelling.',
+  'Traversing the space between art, design, and technology.',
+  "I'm Eemon, I am an illustrator and creative designer with a passion for visual storytelling and bringing ideas to life with pen/paper, or stylus/tablet, and a sprinkle of engineering!",
   'I take character-design commissions from written briefs, stories, references and client concepts, and I also make graphic design work such as promotional graphics, branding and social-media visuals. Animation is something I’m currently learning.',
 ]
 export const process = ['Concept / brief', 'Reference gathering', 'Character exploration', 'Sketch development', 'Linework and composition', 'Colour and final rendering', 'Final delivery']
