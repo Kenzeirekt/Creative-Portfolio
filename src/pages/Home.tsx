@@ -44,7 +44,7 @@ export default function Home() {
           <span className="orb o1 lyr" style={{ ['--d' as string]: 26 }} aria-hidden="true" /><span className="orb o2 lyr" style={{ ['--d' as string]: -22 }} aria-hidden="true" /><span className="orb o3 lyr" style={{ ['--d' as string]: 30 }} aria-hidden="true" />
           <span className="mk m-a" aria-hidden="true">{h.figLabel}</span><span className="mk m-b" aria-hidden="true">{h.hint}</span>
         </div>
-        <div className="hero-id"><h1 className="holo">{site.name.toLowerCase()}</h1><p className="holo holo-sub">{site.titleLines.map(l => <span key={l}>{l.toLowerCase()}</span>)}</p><BarcodeMark /></div>
+        <div className="hero-id"><div className="hero-wordmark"><h1 className="holo">{site.name.toLowerCase()}</h1><span className="holo hero-period" aria-hidden="true">.</span></div><p className="hero-fullname">{site.artistName}</p><p className="holo holo-sub">{site.titleLines.map(l => <span key={l}>{l.toLowerCase()}</span>)}</p><BarcodeMark /></div>
         <div className="hero-copy"><p>{site.intro}</p><p>{site.sub}</p></div>
       </section>
 
