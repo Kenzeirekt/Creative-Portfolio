@@ -7,7 +7,7 @@ export default function Contact() {
   useTitle(copy.meta.contact)
   const t = copy.contact
   return (
-    <section className="blk contact"><SectionHeading as="h1" title={t.title} label={t.label} />
+    <section className="blk contact" data-tone="contact"><SectionHeading as="h1" title={t.title} label={t.label} />
       <p className="body">{t.intro}</p>
       <div className="c-g">
         <div className="c-deco"><ArtWindow label={t.stickerLabel}><img src={img.contactSticker} alt={t.stickerAlt} width={1800} height={1800} loading="lazy" /></ArtWindow>
