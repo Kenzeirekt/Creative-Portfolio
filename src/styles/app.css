@@ -8,7 +8,7 @@ ul,ol{list-style:none;padding:0}:focus-visible{outline:2px solid var(--tx);outli
 .skip{position:absolute;left:-999px}.skip:focus{left:20px;top:20px;background:var(--win);padding:6px 10px;z-index:200}
 .frame{position:fixed;inset:var(--inset);border:1px solid var(--bd);border-radius:var(--rw);box-shadow:0 0 0 100vmax var(--bg);pointer-events:none;z-index:var(--z-frame)}
 .lab{color:var(--t2);font-size:11px;letter-spacing:.04em;text-transform:lowercase}
-.hdr{position:sticky;top:var(--inset);z-index:var(--z-hdr);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px var(--pad);background:var(--bg)}
+.hdr{position:sticky;top:var(--inset);z-index:var(--z-hdr);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:5px var(--pad);background:var(--bg)}
 .hdr::after{content:'';position:absolute;top:100%;left:0;right:0;height:20px;background:linear-gradient(to bottom,var(--bg) 0%,rgba(243,243,255,.72) 30%,rgba(243,243,255,.28) 60%,transparent 100%);pointer-events:none}
 .mark{font-size:15px}.mark span{margin-left:8px;color:var(--t2);font-size:11px}
 .dnav{display:flex;border:1px solid var(--bd);border-radius:var(--r);padding:3px;background:var(--win)}
