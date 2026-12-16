@@ -15,7 +15,7 @@ export default function Works() {
   const items = useMemo(() => works.filter(w => (type === 'all' || w.type === type) && (cat === 'all' || w.categories.includes(cat as CatKey))), [type, cat])
   const [open, setOpen] = useState<string | null>(null)
   return (
-    <section className="blk">
+    <section className="blk" data-tone="categories">
       <SectionHeading as="h1" title={t.title} label={t.label} />
       <WorkFilter type={type} cat={cat} setType={(k: 'all' | WorkType) => upd('type', k)} setCat={(k: 'all' | CatKey) => upd('cat', k)} />
       <p className="lab count" aria-live="polite">{items.length} {items.length === 1 ? t.countOne : t.countMany}{(type !== 'all' || cat !== 'all') && <> · <button className="lnk" onClick={() => setSp({}, { replace: true })}>{t.reset}</button></>}</p>
