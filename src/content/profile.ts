@@ -5,7 +5,7 @@ export const bio = [
   "Art is something I grew up with. I was always drawing characters from cartoons and TV shows, and over time I became more interested in character design and anatomy. Designing characters with their own looks and personalities has become second nature to me. Studying, watching, and reading different kinds of media constantly inspires my ideas and helps shape my work, while I try to keep each creation distinctly my own.",
   "As technology and software continue to evolve, I've found new ways to bring my creative interests together with engineering. I enjoy applying my design perspective to building practical, scalable software and web applications, while continuing to explore animation, visual storytelling, and character creation. To me, it's all connected — experimenting, learning, and finding new ways to bring ideas to life."
 ]
-export const process = ['Concept / brief', 'Reference gathering', 'Character exploration', 'Sketch development', 'Linework and composition', 'Colour and final rendering', 'Final delivery']
+export const process = ['Concept / brief', 'Sketch', 'Refining and background', 'Base coloring and lighting', 'Rendering', 'Export and delivery']
 export const tools = ['Clip Studio Paint']
 export const timeline: { year?: string; text: string; placeholder?: boolean }[] = [
   { text: '[Add exhibition, commission milestone or collaboration — year optional]', placeholder: true },
