@@ -1,0 +1,24 @@
+/* ===== Continuous scroll-reactive background =====
+   Palette: edit the --tone-* values below. Sections opt in with data-tone="hero|categories|selected|profile|contact".
+   Logic: src/components/layout/ScrollBackground.tsx (writes --tone, --glow-a, --glow-b on <html> while scrolling).
+   Loaded after app.css, so these rules intentionally override the old solid body background. */
+:root{
+  --tone-hero:#E9E4FF;
+  --tone-categories:#DCEBFF;
+  --tone-selected:#F8DFF0;
+  --tone-profile:#E3F0DF;
+  --tone-contact:#FFE8D6;
+  --tone:var(--tone-hero);--glow-a:rgba(205,225,255,.55);--glow-b:rgba(250,205,235,.5);
+}
+html{background:var(--tone-hero)}
+body{background:transparent}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60% 50% at 88% 6%,var(--glow-a),transparent 70%),
+  radial-gradient(55% 55% at 6% 94%,var(--glow-b),transparent 70%),
+  radial-gradient(45% 40% at 52% 48%,rgba(255,255,255,.38),transparent 75%),
+  var(--tone)}
+.frame{box-shadow:0 0 0 100vmax var(--tone)}
+.hdr{background:var(--tone)}
+.hero-copy{text-shadow:0 1px 0 #fff,0 0 8px var(--tone)}
+.dnav,.social a,.fg button,.tags li,.proc li,.cat-img{background:rgba(255,255,255,.58)}
+.fg button.on{background:var(--tx)}
