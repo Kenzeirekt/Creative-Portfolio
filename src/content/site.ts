@@ -1,6 +1,7 @@
 // ===== SITE IDENTITY, LINKS, CONTACT SETTINGS =====
 export const site = {
   name: 'KENZEI',                       // displayed everywhere (header, hero, footer, profile)
+  artistName: 'Eemon Mukherjee',         // small, non-decorative full name shown with the artist mark
   titleLines: ['ILLUSTRATION', 'CHARACTER DESIGN'],
   role: 'Illustration / Character Design / Creative Direction',
   tagline: 'Traversing the space between art, design, and technology!',
