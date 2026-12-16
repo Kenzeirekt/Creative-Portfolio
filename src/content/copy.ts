@@ -31,7 +31,7 @@ export const copy = {
   },
   profile: {
     title: 'PROFILE', label: 'artist', imageLabel: 'profile.webp', imageAlt: 'Representative character artwork by Kenzei', stickerLabel: 'sticker',
-    process: { title: 'Process', label: 'outline — edit to match your workflow', note: '[Add process images or notes per step when available.]' },
+    process: { title: 'Process', label: '', note: '' },
     tools: { title: 'Tools', label: 'media', note: 'Started with pen, paper and markers; digital since.' },
     history: { title: 'History', label: 'timeline' },
     selected: { title: 'Selected', label: 'pickup works', cta: 'All works →' },
