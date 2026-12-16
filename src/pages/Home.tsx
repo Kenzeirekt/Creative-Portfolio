@@ -35,7 +35,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero" ref={ref} onPointerMove={move} aria-label={h.ariaLabel}>
+      <section className="hero" data-tone="hero" ref={ref} onPointerMove={move} aria-label={h.ariaLabel}>
         <div className="hero-bg" aria-hidden="true" />
         <div className="stage" ref={stage}>
           <div className="lyr g" style={{ ['--d' as string]: 5 }}><PerspectiveGrid /></div>
@@ -48,20 +48,20 @@ export default function Home() {
         <div className="hero-copy"><p>{site.intro}</p><p>{site.sub}</p></div>
       </section>
 
-      <section className="blk"><SectionHeading title={t.categories.title} label={t.categories.label} />
+      <section className="blk" data-tone="categories"><SectionHeading title={t.categories.title} label={t.categories.label} />
         <div className="cats">{categories.map((c, i) => (
           <Link key={c.key} to={c.to} className={`cat c${i}`}>
             <div className="cat-img">{c.image ? <img src={c.image} alt="" loading="lazy" /> : <span className="lab">[image]</span>}</div>
             <h3>{String(i + 1).padStart(2, '0')} {c.title}</h3><p className="lab">{c.desc}</p></Link>))}</div></section>
 
-      <section className="blk"><SectionHeading title={t.selected.title} label={t.selected.label} />
+      <section className="blk" data-tone="selected"><SectionHeading title={t.selected.title} label={t.selected.label} />
         <ul className="sel">{featured.map(w => (
           <li key={w.id} onPointerEnter={() => setHov(w.id)} onPointerLeave={() => setHov(null)} className={hov === w.id ? 'hv' : ''}>
             <Link to="/works"><span className="t">{w.title}</span><span className="lab">{w.categories[0]} · {w.type}{w.year ? ` · ${w.year}` : ''}</span>
               <img src={w.src} alt={w.alt} loading="lazy" width={w.w} height={w.h} /></Link></li>))}</ul>
         <Link className="pill" to="/works">{t.selected.cta}</Link></section>
 
-      <section className="blk prev"><SectionHeading title={t.profile.title} label={t.profile.label} />
+      <section className="blk prev" data-tone="profile"><SectionHeading title={t.profile.title} label={t.profile.label} />
         <div className="prev-g"><ArtWindow label={t.profile.imageLabel}><img src={img.profile} alt={t.profile.imageAlt} loading="lazy" width={1600} height={1600} /></ArtWindow>
           <div><p>{profilePreview}</p><Link className="pill" to="/profile">{t.profile.cta}</Link></div></div></section>
     </>
