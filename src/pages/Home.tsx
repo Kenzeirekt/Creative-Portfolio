@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArtWindow, BarcodeMark, MascotDecoration, PerspectiveGrid, SectionHeading } from '../components/common'
+import { ArtWindow, BarcodeMark, PerspectiveGrid } from '../components/common'
 import { ZoomWindow, type Geo } from '../components/hero/ZoomWindow'
 import { useTitle } from '../hooks/useTitle'
-import { profilePreview, categories, copy, events, img, site, works } from '../content'
+import { profilePreview, categories, copy, img, site, works } from '../content'
 
 export default function Home() {
   useTitle(copy.meta.home)
@@ -13,7 +13,6 @@ export default function Home() {
   const [geo, setGeo] = useState<Geo | null>(null)
   const [hov, setHov] = useState<string | null>(null)
 
-  // subtle pointer parallax for the background layers (off on touch / reduced motion)
   const move = (e: React.PointerEvent) => {
     if (e.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     cancelAnimationFrame(raf.current)
@@ -23,7 +22,6 @@ export default function Home() {
       ref.current!.style.setProperty('--py', String((e.clientY - r.top) / r.height - 0.5))
     })
   }
-  // measure the character + stage so the zoom windows can line up with the hidden layer
   const measure = useCallback(() => {
     if (!stage.current || !charEl.current) return
     const st = stage.current.getBoundingClientRect(), c = charEl.current.getBoundingClientRect()
@@ -49,10 +47,6 @@ export default function Home() {
         <div className="hero-id"><h1 className="holo">{site.name.toLowerCase()}</h1><p className="holo holo-sub">{site.titleLines.map(l => <span key={l}>{l.toLowerCase()}</span>)}</p><BarcodeMark /></div>
         <div className="hero-copy"><p>{site.intro}</p><p>{site.sub}</p></div>
       </section>
-
-      {events.length > 0 && (
-        <section className="blk"><SectionHeading title={t.events.title} label={t.events.label} />
-          <ul className="events">{events.map((e, i) => <li key={i} className={e.placeholder ? 'ph-row' : ''}><span className="lab">{e.date}</span><h3>{e.title}</h3>{e.note && <p className="lab">{e.note}</p>}</li>)}</ul></section>)}
 
       <section className="blk"><SectionHeading title={t.categories.title} label={t.categories.label} />
         <div className="cats">{categories.map((c, i) => (
