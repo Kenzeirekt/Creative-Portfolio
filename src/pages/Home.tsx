@@ -42,7 +42,7 @@ export default function Home() {
         <div className="stage" ref={stage}>
           <div className="lyr g" style={{ ['--d' as string]: 5 }}><PerspectiveGrid /></div>
           <div className="char"><img ref={charEl} src={img.hero} alt={h.charAlt} width={1800} height={1800} fetchPriority="high" onLoad={measure} /></div>
-          {geo && h.windows.map(w => <ZoomWindow key={w.label} label={w.label} alt={w.alt} geo={geo} size={w.size} at={w.at} />)}
+          {geo && h.windows.map(w => <ZoomWindow key={w.alt} label={w.label} alt={w.alt} geo={geo} size={w.size} at={w.at} />)}
           <span className="orb o1 lyr" style={{ ['--d' as string]: 26 }} aria-hidden="true" /><span className="orb o2 lyr" style={{ ['--d' as string]: -22 }} aria-hidden="true" /><span className="orb o3 lyr" style={{ ['--d' as string]: 30 }} aria-hidden="true" />
           <span className="mk m-a" aria-hidden="true">{h.figLabel}</span><span className="mk m-b" aria-hidden="true">{h.hint}</span>
         </div>
