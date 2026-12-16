@@ -16,6 +16,7 @@ export default function Profile() {
         <div className="prof-g">
           <ArtWindow label={t.imageLabel}><img src={img.profile} alt={t.imageAlt} width={1600} height={1600} /></ArtWindow>
           <div><h2 className="big">{site.name}</h2><p className="lab">{site.role}</p>
+            <p className="body profile-tagline">{site.tagline}</p>
             {bio.map(p => <p key={p} className="body">{p}</p>)}<SocialLinks /></div>
           <MascotDecoration className="m2" label={t.stickerLabel} /></div></section>
 
