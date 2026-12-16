@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArtWindow, BarcodeMark, MascotDecoration, PerspectiveGrid, SectionHeading } from '../components/common'
 import { ZoomWindow, type Geo } from '../components/hero/ZoomWindow'
 import { useTitle } from '../hooks/useTitle'
-import { bio, categories, copy, events, img, site, works } from '../content'
+import { profilePreview, categories, copy, events, img, site, works } from '../content'
 
 export default function Home() {
   useTitle(copy.meta.home)
@@ -69,7 +69,7 @@ export default function Home() {
 
       <section className="blk prev"><SectionHeading title={t.profile.title} label={t.profile.label} />
         <div className="prev-g"><ArtWindow label={t.profile.imageLabel}><img src={img.profile} alt={t.profile.imageAlt} loading="lazy" width={1600} height={1600} /></ArtWindow>
-          <div><p>{bio[0]}</p><p>{bio[1]}</p><Link className="pill" to="/profile">{t.profile.cta}</Link></div></div></section>
+          <div><p>{profilePreview}</p><Link className="pill" to="/profile">{t.profile.cta}</Link></div></div></section>
     </>
   )
 }
