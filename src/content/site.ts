@@ -2,7 +2,8 @@
 export const site = {
   name: 'KENZEI',                       // displayed everywhere (header, hero, footer, profile)
   titleLines: ['ILLUSTRATION', 'CHARACTER DESIGN'],
-  role: 'Digital Artist / Character Designer',
+  role: 'Illustration / Character Design / Creative Direction',
+  tagline: 'Traversing the space between art, design, and technology!',
   intro: 'Welcome to my creative world.',
   sub: 'Illustration, character design, visual storytelling and creative experimentation.',
   email: '',                            // leave empty to hide; no address is invented
