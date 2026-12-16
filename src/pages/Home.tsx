@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArtWindow, BarcodeMark, PerspectiveGrid } from '../components/common'
+import { ArtWindow, BarcodeMark, PerspectiveGrid, SectionHeading } from '../components/common'
 import { ZoomWindow, type Geo } from '../components/hero/ZoomWindow'
 import { useTitle } from '../hooks/useTitle'
 import { profilePreview, categories, copy, img, site, works } from '../content'
