@@ -10,7 +10,7 @@
   --tone-contact:#FFE8D6;
   --tone:var(--tone-hero);--glow-a:rgba(205,225,255,.55);--glow-b:rgba(250,205,235,.5);
 }
-html{background:var(--tone-hero)}
+html{background:var(--tone)}
 body{background:transparent}
 .bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
   radial-gradient(60% 50% at 88% 6%,var(--glow-a),transparent 70%),
