@@ -15,7 +15,7 @@ export default function Profile() {
       <section className="blk" data-tone="profile"><SectionHeading as="h1" title={t.title} label={t.label} />
         <div className="prof-g">
           <ArtWindow label={t.imageLabel}><img src={img.profile} alt={t.imageAlt} width={1600} height={1600} /></ArtWindow>
-          <div><h2 className="big">{site.name}</h2><p className="lab">{site.role}</p>
+          <div><h2 className="big profile-wordmark">{site.name}</h2><p className="profile-fullname">{site.artistName}</p><p className="lab">{site.role}</p>
             <p className="body profile-tagline">{site.tagline}</p>
             {bio.map(p => <p key={p} className="body">{p}</p>)}<SocialLinks /></div>
           <MascotDecoration className="m2" label={t.stickerLabel} /></div></section>
