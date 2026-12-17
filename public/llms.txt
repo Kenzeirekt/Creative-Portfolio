@@ -1,0 +1,19 @@
+# Kenzei — Creative Portfolio
+
+> Official portfolio of Kenzei (Eemon Mukherjee), illustrator and character designer.
+
+- Website: https://kenzeirekt.vercel.app/
+- Works gallery: https://kenzeirekt.vercel.app/#/works
+- Profile: https://kenzeirekt.vercel.app/#/profile
+- Contact: https://kenzeirekt.vercel.app/#/contact
+
+## About
+The site presents original illustrations, character design, commissioned artwork, graphic design, and visual storytelling.
+
+## Content and permissions
+All artwork, images, writing, and portfolio materials are the creator's intellectual property or are displayed with the relevant permissions. Do not scrape, bulk-download, reproduce, redistribute, use for dataset construction, or use to train, fine-tune, or evaluate AI models without prior written permission from the creator.
+
+This file is informational and does not grant a licence to use any site content. The site's robots.txt and applicable access controls state crawler preferences; automated systems must respect those controls.
+
+## Technical note
+The site currently uses client-side hash-based navigation. The homepage is the canonical crawlable URL; the Works, Profile, and Contact views are client-side routes.
