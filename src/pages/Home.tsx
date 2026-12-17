@@ -38,9 +38,10 @@ export default function Home() {
       <section className="hero" data-tone="hero" ref={ref} onPointerMove={move} aria-label={h.ariaLabel}>
         <div className="hero-bg" aria-hidden="true" />
         <div className="stage" ref={stage}>
-          <div className="lyr g reveal-graphics" style={{ ['--d' as string]: 5 }}><PerspectiveGrid /></div>
+          <div className="g static-grid" style={{ ['--d' as string]: 5 }}><PerspectiveGrid /></div>
+          <div className="hero-intro-ghost" aria-hidden="true"><img src={img.hero} alt="" /></div>
           <div className="char reveal-hero-art"><img ref={charEl} src={img.hero} alt={h.charAlt} width={1800} height={1800} fetchPriority="high" onLoad={measure} /></div>
-          {geo && h.windows.map(w => <ZoomWindow key={w.alt} label={w.label} alt={w.alt} geo={geo} size={w.size} at={w.at} />)}
+          {geo && h.windows.map((w, i) => <ZoomWindow key={w.alt} label={w.label} alt={w.alt} geo={geo} size={w.size} at={w.at} revealDelay={i * 220} />)}
           <span className="orb o1 lyr reveal-graphics" style={{ ['--d' as string]: 26 }} aria-hidden="true" /><span className="orb o2 lyr reveal-graphics" style={{ ['--d' as string]: -22 }} aria-hidden="true" /><span className="orb o3 lyr reveal-graphics" style={{ ['--d' as string]: 30 }} aria-hidden="true" />
           <span className="mk m-a reveal-graphics" aria-hidden="true">{h.figLabel}</span><span className="mk m-b reveal-graphics" aria-hidden="true">{h.hint}</span>
         </div>
