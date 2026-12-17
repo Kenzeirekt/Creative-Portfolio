@@ -25,8 +25,8 @@ export function ZoomWindow({ label, alt, geo, size, at, revealDelay = 0 }: { lab
   const K = LEVELS[lvl], E = geo.S * K
   // Place the enlarged duplicate in the left side of the stage.
   // Its top edge stays near the stage top so the head is not cropped away.
-  const lx = geo.W * 0.015
-  const ly = -geo.H * 0.04
+  const lx = -geo.W * 0.085
+  const ly = geo.H * 0.045
 
   const w = Math.min(Math.max(MIN_W, dim ? dim.fw * geo.W : Math.max(150, geo.S * size)), geo.W - 8)
   const bh = Math.min(Math.max(MIN_BH, dim ? dim.fbh * geo.H : w), geo.H - BAR - 9)
