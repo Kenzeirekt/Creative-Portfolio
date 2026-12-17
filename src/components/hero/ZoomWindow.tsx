@@ -14,7 +14,7 @@ let zTop = 10
  * The enlarged layer sits in the empty left area of the stage (or over the character on narrow screens, where there is no empty area)
  * and is never drawn itself: each window only reveals the part of it that lies under the window.
  */
-export function ZoomWindow({ label, alt, geo, size, at }: { label: string; alt: string; geo: Geo; size: number; at: [number, number] }) {
+export function ZoomWindow({ label, alt, geo, size, at, revealDelay = 0 }: { label: string; alt: string; geo: Geo; size: number; at: [number, number]; revealDelay?: number }) {
   const [lvl, setLvl] = useState(0)
   const [min, setMin] = useState(false)
   const [pos, setPos] = useState<{ fx: number; fy: number } | null>(null)
@@ -64,7 +64,7 @@ export function ZoomWindow({ label, alt, geo, size, at }: { label: string; alt: 
   }
 
   return (
-    <figure className={`win ref zw reveal-window ${min ? 'min' : ''}`} style={{ left: x, top: y, width: w, zIndex: z }}>
+    <figure className={`win ref zw reveal-window ${min ? 'min' : ''}`} style={{ left: x, top: y, width: w, zIndex: z, ["--window-delay" as string]: `${revealDelay}ms` }}>
       <div className="win-bar" tabIndex={0} role="group" aria-label={`${label} window — drag the bar to move, drag a corner to resize; arrow keys move, Alt plus arrows resize`}
         onPointerDown={start('move')} onPointerMove={drag} onPointerUp={end} onPointerCancel={end} onKeyDown={key}>
         <span>{label}</span>
