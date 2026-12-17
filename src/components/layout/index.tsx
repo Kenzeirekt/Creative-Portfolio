@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Sun, Moon } from 'lucide-react'
 import { nav, site, copy } from '../../content'
 import { IdentityLabel, SocialLinks } from '../common'
 import { ScrollBackground } from './ScrollBackground'
@@ -29,8 +29,23 @@ function MobileNavigation() {
   )
 }
 
+function ThemeToggle() {
+  const [dark, setDark] = useState(() => {
+    try { return localStorage.getItem('kenzei-theme') === 'dark' } catch { return false }
+  })
+  useEffect(() => {
+    const theme = dark ? 'dark' : 'light'
+    document.documentElement.dataset.theme = theme
+    try { localStorage.setItem('kenzei-theme', theme) } catch {}
+    window.dispatchEvent(new Event('resize'))
+  }, [dark])
+  return <button className="theme-toggle" type="button" onClick={() => setDark(v => !v)} aria-label={'Switch to ' + (dark ? 'light' : 'dark') + ' mode'} title={'Switch to ' + (dark ? 'light' : 'dark') + ' mode'}>
+    {dark ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
+  </button>
+}
+
 export function SiteHeader() {
-  return <header className="hdr reveal-navigation"><Link to="/" className="mark" aria-label="Home">{site.name.slice(0, 1)}/<span>{site.name}</span></Link><DesktopNavigation /><SocialLinks className="hs" /><MobileNavigation /></header>
+  return <header className="hdr reveal-navigation"><span className="hdr-spacer" aria-hidden="true" /><DesktopNavigation /><div className="hdr-actions"><SocialLinks className="hs" /><ThemeToggle /><MobileNavigation /></div></header>
 }
 
 export function SiteFooter() {
