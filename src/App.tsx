@@ -11,6 +11,7 @@ function IntroLoader() {
   const [progress, setProgress] = useState(0)
   const [visible, setVisible] = useState(true)
   const [flicker, setFlicker] = useState(false)
+  const [exiting, setExiting] = useState(false)
 
   useEffect(() => {
     const started = performance.now()
@@ -20,7 +21,7 @@ function IntroLoader() {
       const next = Math.min(100, Math.round(((performance.now() - started) / duration) * 100))
       setProgress(next)
       if (next < 100) frame = requestAnimationFrame(tick)
-      else window.setTimeout(() => { setFlicker(true); window.setTimeout(() => { setVisible(false); document.body.classList.add('intro-reveal') }, 500) }, 80)
+      else window.setTimeout(() => { setFlicker(true); window.setTimeout(() => { setExiting(true); document.body.classList.add('intro-reveal'); window.setTimeout(() => setVisible(false), 220) }, 500) }, 80)
     }
     frame = requestAnimationFrame(tick)
     return () => {
@@ -30,7 +31,7 @@ function IntroLoader() {
 
   if (!visible) return null
   return (
-    <div className={`intro-loader ${flicker ? "is-flickering" : ""}`} role="status" aria-live="polite" aria-label="Portfolio loading">
+    <div className={`intro-loader ${flicker ? "is-flickering" : ""} ${exiting ? "is-exiting" : ""}`} role="status" aria-live="polite" aria-label="Portfolio loading">
       <div className="intro-loader__inner">
         <div className="intro-loader__meta">
           <span>LOADING...</span>
