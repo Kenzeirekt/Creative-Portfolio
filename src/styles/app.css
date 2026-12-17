@@ -123,3 +123,21 @@ ul,ol{list-style:none;padding:0}:focus-visible{outline:2px solid var(--tx);outli
 .intro-loader__signature{display:block;margin-top:12px;text-align:right;color:rgba(248,248,255,.55);font:400 9px/1.4 var(--mono);letter-spacing:.12em}
 @keyframes loader-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.intro-loader{animation:none}.intro-loader__fill{transition:none}}
+
+/* Sequential first-visit hero reveal: the outer frame deliberately remains still. */
+@keyframes portfolio-pop-in{
+  0%{opacity:0;transform:translate3d(0,18px,0) scale(.94);filter:blur(5px)}
+  65%{opacity:1;transform:translate3d(0,-2px,0) scale(1.015);filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+body.intro-reveal .reveal-navigation{animation:portfolio-pop-in .48s cubic-bezier(.2,.8,.2,1) .05s both}
+body.intro-reveal .reveal-hero-art{animation:portfolio-pop-in .58s cubic-bezier(.2,.8,.2,1) .42s both}
+body.intro-reveal .reveal-wordmark{animation:portfolio-pop-in .48s cubic-bezier(.2,.8,.2,1) .82s both}
+body.intro-reveal .reveal-graphics{animation:portfolio-pop-in .5s cubic-bezier(.2,.8,.2,1) 1.16s both}
+body.intro-reveal .reveal-window{animation:portfolio-pop-in .48s cubic-bezier(.2,.8,.2,1) 1.48s both}
+body.intro-reveal .stage .reveal-window:nth-of-type(2){animation-delay:1.66s}
+body.intro-reveal .stage .reveal-window:nth-of-type(3){animation-delay:1.84s}
+body.intro-reveal .stage .reveal-window:nth-of-type(4){animation-delay:2.02s}
+@media(prefers-reduced-motion:reduce){
+ body.intro-reveal .reveal-navigation,body.intro-reveal .reveal-hero-art,body.intro-reveal .reveal-wordmark,body.intro-reveal .reveal-graphics,body.intro-reveal .reveal-window{animation:none!important;opacity:1;filter:none}
+}
