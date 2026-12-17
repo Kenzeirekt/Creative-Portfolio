@@ -4,7 +4,7 @@ import { img } from '../../content'
 
 export interface Geo { Lc: number; Tc: number; S: number; W: number; H: number } // character box + stage size, px
 const BAR = 27                      // title bar height incl. borders; figure border adds 1px at the bottom
-const LEVELS = [2.1, 2.6, 3.1]      // magnification of the hidden layer (1.3 = "slightly enlarged")
+const LEVELS = [1.5, 1.8, 2.1]      // enlarged bust-up detail
 const MIN_W = 140, MIN_BH = 90
 type Corner = 'nw' | 'ne' | 'sw' | 'se'
 let zTop = 10
@@ -23,10 +23,11 @@ export function ZoomWindow({ label, alt, geo, size, at, revealDelay = 0 }: { lab
   const op = useRef<null | { kind: 'move' | Corner; sx: number; sy: number; x: number; y: number; w: number; bh: number }>(null)
 
   const K = LEVELS[lvl], E = geo.S * K
-  const wide = geo.Lc > 0.4 * geo.S                                    // is there an empty area left of the character?
-  const cxL = wide ? Math.max(geo.S * 0.5, (geo.Lc + 0.2 * geo.S) * 0.55) : geo.Lc + geo.S / 2
-  const cyL = wide ? geo.H * 0.36 : geo.Tc + geo.S * 0.34
-  const lx = cxL - E / 2, ly = cyL - E / 2                             // hidden layer origin (stage px)
+  // Keep the enlarged duplicate in the left half of the stage, framed as a bust-up.
+  // Each window samples this same fixed layer, so dragging a window never shifts the artwork.
+  const cxL = geo.W * 0.36
+  const cyL = geo.H * 0.31
+  const lx = cxL - E / 2, ly = cyL - E / 2                             // enlarged layer origin (stage px)
 
   const w = Math.min(Math.max(MIN_W, dim ? dim.fw * geo.W : Math.max(150, geo.S * size)), geo.W - 8)
   const bh = Math.min(Math.max(MIN_BH, dim ? dim.fbh * geo.H : w), geo.H - BAR - 9)
@@ -75,8 +76,9 @@ export function ZoomWindow({ label, alt, geo, size, at, revealDelay = 0 }: { lab
       </div>
       <div className="zwrap"><div className="zwin">
         <div className="zbody" role="img" aria-label={alt} style={{ height: bh }}>
-          <div className="window-atmosphere" aria-hidden="true" style={{ width: geo.W + 120, height: geo.H + 80, left: -(x + 1) - 60, top: -(y + BAR) - 60 }} />
-          <div className="window-art" aria-hidden="true" style={{ width: E, height: E, left: lx - (x + 1), top: ly - (y + BAR), backgroundImage: `url(${img.hero})` }} />
+          <div className="window-background" aria-hidden="true" style={{ width: geo.W + 120, height: geo.H + 80, left: -(x + 1) - 60, top: -(y + BAR) - 60 }} />
+          <img className="window-original" src={img.hero} alt="" aria-hidden="true" style={{ width: geo.S, left: geo.Lc - (x + 1), top: geo.Tc - (y + BAR) }} />
+          <img className="window-art" src={img.hero} alt="" aria-hidden="true" style={{ width: E, left: lx - (x + 1), top: ly - (y + BAR) }} />
         </div>
       </div></div>
       {!min && (['nw', 'ne', 'sw', 'se'] as Corner[]).map(c => <span key={c} className={`rz ${c}`} aria-hidden="true" onPointerDown={start(c)} onPointerMove={drag} onPointerUp={end} onPointerCancel={end} />)}
