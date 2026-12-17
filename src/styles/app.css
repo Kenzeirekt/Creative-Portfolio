@@ -341,3 +341,9 @@ html[data-theme="dark"] .hdr{background:transparent!important}
 .hero-corner-mark{top:24px!important;left:32px!important}
 .hero .mk.m-a{left:11%!important;top:3%!important}
 @media(max-width:900px){.hero-corner-mark{top:20px!important;left:24px!important}}
+
+
+/* Fine-tune the identity mark and figure label independently to match the annotated reference. */
+.hero-corner-mark{top:14px!important;left:12px!important}
+.hero .mk.m-a{left:11%!important;top:12%!important}
+@media(max-width:900px){.hero-corner-mark{top:12px!important;left:12px!important}.hero .mk.m-a{top:12%!important}}
