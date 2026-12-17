@@ -23,11 +23,10 @@ export function ZoomWindow({ label, alt, geo, size, at, revealDelay = 0 }: { lab
   const op = useRef<null | { kind: 'move' | Corner; sx: number; sy: number; x: number; y: number; w: number; bh: number }>(null)
 
   const K = LEVELS[lvl], E = geo.S * K
-  // Keep the enlarged duplicate in the left half of the stage, framed as a bust-up.
-  // Each window samples this same fixed layer, so dragging a window never shifts the artwork.
-  const cxL = geo.W * 0.36
-  const cyL = geo.H * 0.31
-  const lx = cxL - E / 2, ly = cyL - E / 2                             // enlarged layer origin (stage px)
+  // Place the enlarged duplicate in the left side of the stage.
+  // Its top edge stays near the stage top so the head is not cropped away.
+  const lx = geo.W * 0.025
+  const ly = -geo.H * 0.035
 
   const w = Math.min(Math.max(MIN_W, dim ? dim.fw * geo.W : Math.max(150, geo.S * size)), geo.W - 8)
   const bh = Math.min(Math.max(MIN_BH, dim ? dim.fbh * geo.H : w), geo.H - BAR - 9)
