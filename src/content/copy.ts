@@ -14,9 +14,12 @@ export const copy = {
     hint: '+ drag / resize the windows',
     // draggable windows: size = fraction of the character width, at = [x, y] point of the character the window starts on
     windows: [
-      { label: 'meme.webp', alt: 'Enlarged detail of the original character: face and hair', size: 0.3, at: [0.49, 0.15] },
-      { label: 'meme.webp', alt: 'Enlarged detail of the original character: shoulder and oversized sleeve', size: 0.26, at: [0.75, 0.36] },
-      { label: 'meme.webp', alt: 'Enlarged detail of the original character: trousers and legs', size: 0.24, at: [0.5, 0.58] },
+      // Default desktop layout mirrors the four marked rectangles in the supplied reference.
+      // size is relative to the hero character image width; at is relative to the enlarged hidden layer.
+      { label: 'meme.webp', alt: 'Large bust-up portrait detail of the original character', size: 0.56, at: [0.518, 0.144] },
+      { label: 'meme.webp', alt: 'Small close-up detail of the original character hair and face', size: 0.353, at: [0.412, 0.151] },
+      { label: 'meme.webp', alt: 'Close-up detail of the original character trousers and lower body', size: 0.282, at: [0.88, 0.207] },
+      { label: 'meme.webp', alt: 'Close-up detail of the original character sleeve and hand', size: 0.26, at: [0.953, 0.12] },
     ] as { label: string; alt: string; size: number; at: [number, number] }[],
   },
   home: {
