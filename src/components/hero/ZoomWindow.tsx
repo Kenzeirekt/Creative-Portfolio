@@ -75,7 +75,7 @@ export function ZoomWindow({ label, alt, geo, size, at, revealDelay = 0 }: { lab
       </div>
       <div className="zwrap"><div className="zwin">
         <div className="zbody" role="img" aria-label={alt} style={{ height: bh }}>
-          <div className="window-atmosphere" aria-hidden="true" style={{ width: geo.W, height: geo.H, left: -(x + 1), top: -(y + BAR) }} />
+          <div className="window-atmosphere" aria-hidden="true" style={{ width: geo.W + 120, height: geo.H + 80, left: -(x + 1) - 60, top: -(y + BAR) - 60 }} />
           <div className="window-art" aria-hidden="true" style={{ width: E, height: E, left: lx - (x + 1), top: ly - (y + BAR), backgroundImage: `url(${img.hero})` }} />
         </div>
       </div></div>
