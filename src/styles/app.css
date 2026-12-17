@@ -338,3 +338,7 @@ html[data-theme="dark"] .hdr{background:transparent!important}
 /* Move the hero identity mark toward the upper-left, with comfortable inset from the frame. */
 .hero-corner-mark{top:18px!important;left:clamp(28px,5vw,68px)!important}
 @media(max-width:900px){.hero-corner-mark{top:12px!important;left:clamp(20px,5vw,36px)!important}}
+
+
+/* Keep the figure annotation at its original hero-canvas anchor; only the KENZEI mark moves. */
+.hero .mk.m-a{left:4%!important;top:3%!important}
