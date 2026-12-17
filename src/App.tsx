@@ -19,7 +19,7 @@ function IntroLoader() {
       const next = Math.min(100, Math.round(((performance.now() - started) / duration) * 100))
       setProgress(next)
       if (next < 100) frame = requestAnimationFrame(tick)
-      else window.setTimeout(() => setVisible(false), 120)
+      else window.setTimeout(() => { setVisible(false); document.body.classList.add('intro-reveal') }, 120)
     }
     frame = requestAnimationFrame(tick)
     return () => {
