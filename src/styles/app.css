@@ -141,3 +141,24 @@ body.intro-reveal .stage .reveal-window:nth-of-type(4){animation-delay:2.02s}
 @media(prefers-reduced-motion:reduce){
  body.intro-reveal .reveal-navigation,body.intro-reveal .reveal-hero-art,body.intro-reveal .reveal-wordmark,body.intro-reveal .reveal-graphics,body.intro-reveal .reveal-window{animation:none!important;opacity:1;filter:none}
 }
+
+/* Refined intro choreography */
+.intro-loader.is-flickering{animation:loader-flicker .1s steps(1,end) 5}
+@keyframes loader-flicker{0%,100%{background:#101014;color:#f8f8ff}50%{background:#f3f3ff;color:#17171b}}
+.intro-loader.is-flickering .intro-loader__track{border-color:currentColor}
+.intro-loader.is-flickering .intro-loader__fill{background:currentColor}
+.intro-loader.is-flickering .intro-loader__signature{color:currentColor}
+.static-grid{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;transform:none!important;pointer-events:none}
+.hero-intro-ghost{position:absolute;z-index:4;left:50%;top:50%;width:var(--S);opacity:0;pointer-events:none;transform:translate(-50%,-50%);clip-path:inset(0 0 100% 0)}
+.hero-intro-ghost img{width:100%;height:auto}
+body.intro-reveal .hero-intro-ghost{animation:hero-center-wipe 1.15s cubic-bezier(.7,0,.2,1) .02s both}
+@keyframes hero-center-wipe{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translate(-50%,-50%) scale(.82)}18%{opacity:1;clip-path:inset(0 0 0 0);transform:translate(-50%,-50%) scale(1)}57%{opacity:1;clip-path:inset(0 0 0 0);transform:translate(-50%,-50%) scale(1)}100%{opacity:0;clip-path:inset(0 0 100% 0);transform:translate(-50%,-50%) scale(1)}}
+body.intro-reveal .reveal-hero-art{animation:hero-final-position .72s cubic-bezier(.2,.8,.2,1) 1.02s both!important}
+@keyframes hero-final-position{0%{opacity:0;transform:translateY(18px) scale(.94);filter:blur(5px)}70%{opacity:1;transform:translateY(-2px) scale(1.012);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+body.intro-reveal .reveal-navigation{animation:portfolio-pop-in .5s cubic-bezier(.2,.8,.2,1) .08s both}
+body.intro-reveal .reveal-wordmark{animation:portfolio-pop-in .48s cubic-bezier(.2,.8,.2,1) 1.75s both}
+body.intro-reveal .reveal-graphics{animation:portfolio-pop-in .48s cubic-bezier(.2,.8,.2,1) 2.15s both}
+body.intro-reveal .reveal-window{animation:window-open .58s cubic-bezier(.2,.8,.2,1) calc(2.48s + var(--window-delay, 0ms)) both;transform-origin:top center}
+@keyframes window-open{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:scaleY(.04);filter:blur(2px)}65%{opacity:1;clip-path:inset(0 0 0 0);transform:scaleY(1.025);filter:blur(0)}100%{opacity:1;clip-path:inset(0 0 0 0);transform:scaleY(1);filter:blur(0)}}
+@media(max-width:900px){.hero-intro-ghost{width:min(100%,560px)}}
+@media(prefers-reduced-motion:reduce){.intro-loader.is-flickering{animation:none}body.intro-reveal .hero-intro-ghost{display:none}body.intro-reveal .reveal-hero-art,body.intro-reveal .reveal-navigation,body.intro-reveal .reveal-wordmark,body.intro-reveal .reveal-graphics,body.intro-reveal .reveal-window{animation:none!important;opacity:1;filter:none;clip-path:none}}
