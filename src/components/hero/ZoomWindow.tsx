@@ -74,8 +74,10 @@ export function ZoomWindow({ label, alt, geo, size, at, revealDelay = 0 }: { lab
         </span>
       </div>
       <div className="zwrap"><div className="zwin">
-        <div className="zbody" role="img" aria-label={alt}
-          style={{ height: bh, backgroundImage: `radial-gradient(44% 70% at 76% 26%,rgba(47,185,162,.27),transparent 72%),radial-gradient(52% 78% at 24% 24%,rgba(185,168,240,.35),transparent 74%),radial-gradient(55% 75% at 52% 92%,rgba(245,160,205,.25),transparent 72%),linear-gradient(115deg,rgba(243,243,255,.82),rgba(224,240,255,.70) 48%,rgba(250,225,242,.76)),url(${img.hero})`, backgroundSize: `100% 100%,100% 100%,100% 100%,100% 100%,${E}px ${E}px`, backgroundPosition: `center,center,center,center,${lx - (x + 1)}px ${ly - (y + BAR)}px` }} />
+        <div className="zbody" role="img" aria-label={alt} style={{ height: bh }}>
+          <div className="window-atmosphere" aria-hidden="true" style={{ width: geo.W, height: geo.H, left: -(x + 1), top: -(y + BAR) }} />
+          <div className="window-art" aria-hidden="true" style={{ width: E, height: E, left: lx - (x + 1), top: ly - (y + BAR), backgroundImage: `url(${img.hero})` }} />
+        </div>
       </div></div>
       {!min && (['nw', 'ne', 'sw', 'se'] as Corner[]).map(c => <span key={c} className={`rz ${c}`} aria-hidden="true" onPointerDown={start(c)} onPointerMove={drag} onPointerUp={end} onPointerCancel={end} />)}
     </figure>
