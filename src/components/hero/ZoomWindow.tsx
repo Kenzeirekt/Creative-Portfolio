@@ -4,7 +4,7 @@ import { img } from '../../content'
 
 export interface Geo { Lc: number; Tc: number; S: number; W: number; H: number } // character box + stage size, px
 const BAR = 27                      // title bar height incl. borders; figure border adds 1px at the bottom
-const LEVELS = [1.5, 1.8, 2.1]      // enlarged bust-up detail
+const LEVELS = [2.4, 2.7, 3.0]      // tight bust-up crop; plus button steps further into the portrait
 const MIN_W = 140, MIN_BH = 90
 type Corner = 'nw' | 'ne' | 'sw' | 'se'
 let zTop = 10
@@ -25,8 +25,8 @@ export function ZoomWindow({ label, alt, geo, size, at, revealDelay = 0 }: { lab
   const K = LEVELS[lvl], E = geo.S * K
   // Place the enlarged duplicate in the left side of the stage.
   // Its top edge stays near the stage top so the head is not cropped away.
-  const lx = geo.W * 0.025
-  const ly = -geo.H * 0.035
+  const lx = geo.W * 0.015
+  const ly = -geo.H * 0.04
 
   const w = Math.min(Math.max(MIN_W, dim ? dim.fw * geo.W : Math.max(150, geo.S * size)), geo.W - 8)
   const bh = Math.min(Math.max(MIN_BH, dim ? dim.fbh * geo.H : w), geo.H - BAR - 9)
