@@ -328,3 +328,8 @@ html[data-theme="dark"] .win.ref:hover .win-bar{background:#272d42}
 html[data-theme="dark"] .orb{filter:brightness(1.08) saturate(1.08)}
 html[data-theme="dark"] .hero-corner-mark,
 html[data-theme="dark"] .lab{color:#c0c5d8}
+
+
+/* Header controls float directly on the page; remove the obsolete full-width header strip. */
+.hdr{background:transparent!important}
+html[data-theme="dark"] .hdr{background:transparent!important}
