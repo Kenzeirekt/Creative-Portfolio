@@ -4,7 +4,7 @@ import { img } from '../../content'
 
 export interface Geo { Lc: number; Tc: number; S: number; W: number; H: number } // character box + stage size, px
 const BAR = 27                      // title bar height incl. borders; figure border adds 1px at the bottom
-const LEVELS = [1.3, 1.8, 2.4]      // magnification of the hidden layer (1.3 = "slightly enlarged")
+const LEVELS = [2.1, 2.6, 3.1]      // magnification of the hidden layer (1.3 = "slightly enlarged")
 const MIN_W = 140, MIN_BH = 90
 type Corner = 'nw' | 'ne' | 'sw' | 'se'
 let zTop = 10
@@ -25,7 +25,7 @@ export function ZoomWindow({ label, alt, geo, size, at, revealDelay = 0 }: { lab
   const K = LEVELS[lvl], E = geo.S * K
   const wide = geo.Lc > 0.4 * geo.S                                    // is there an empty area left of the character?
   const cxL = wide ? Math.max(geo.S * 0.5, (geo.Lc + 0.2 * geo.S) * 0.55) : geo.Lc + geo.S / 2
-  const cyL = wide ? geo.H * 0.55 : geo.Tc + geo.S / 2
+  const cyL = wide ? geo.H * 0.36 : geo.Tc + geo.S * 0.34
   const lx = cxL - E / 2, ly = cyL - E / 2                             // hidden layer origin (stage px)
 
   const w = Math.min(Math.max(MIN_W, dim ? dim.fw * geo.W : Math.max(150, geo.S * size)), geo.W - 8)
