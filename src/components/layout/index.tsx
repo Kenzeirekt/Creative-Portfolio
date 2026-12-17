@@ -30,7 +30,7 @@ function MobileNavigation() {
 }
 
 export function SiteHeader() {
-  return <header className="hdr"><Link to="/" className="mark" aria-label="Home">{site.name.slice(0, 1)}/<span>{site.name}</span></Link><DesktopNavigation /><SocialLinks className="hs" /><MobileNavigation /></header>
+  return <header className="hdr reveal-navigation"><Link to="/" className="mark" aria-label="Home">{site.name.slice(0, 1)}/<span>{site.name}</span></Link><DesktopNavigation /><SocialLinks className="hs" /><MobileNavigation /></header>
 }
 
 export function SiteFooter() {
