@@ -36,6 +36,7 @@ export default function Home() {
   return (
     <>
       <section className="hero" data-tone="hero" ref={ref} onPointerMove={move} aria-label={h.ariaLabel}>
+        <Link to="/" className="hero-corner-mark" aria-label="Kenzei home">K/ <span>KENZEI</span></Link>
         <div className="hero-bg" aria-hidden="true" />
         <div className="stage" ref={stage}>
           <div className="g static-grid" style={{ ['--d' as string]: 5 }}><PerspectiveGrid /></div>
