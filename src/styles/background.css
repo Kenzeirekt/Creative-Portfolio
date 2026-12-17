@@ -22,3 +22,6 @@ body{background:transparent}
 .hero-copy{text-shadow:0 1px 0 #fff,0 0 8px var(--tone)}
 .dnav,.social a,.fg button,.tags li,.proc li,.cat-img{background:rgba(255,255,255,.58)}
 .fg button.on{background:var(--tx)}
+
+html[data-theme="dark"]{--glow-a:rgba(92,107,180,.24);--glow-b:rgba(80,155,140,.18)}
+html[data-theme="dark"] .frame{box-shadow:0 0 0 100vmax var(--tone)}
