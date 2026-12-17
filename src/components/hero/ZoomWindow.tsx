@@ -64,7 +64,7 @@ export function ZoomWindow({ label, alt, geo, size, at }: { label: string; alt: 
   }
 
   return (
-    <figure className={`win ref zw ${min ? 'min' : ''}`} style={{ left: x, top: y, width: w, zIndex: z }}>
+    <figure className={`win ref zw reveal-window ${min ? 'min' : ''}`} style={{ left: x, top: y, width: w, zIndex: z }}>
       <div className="win-bar" tabIndex={0} role="group" aria-label={`${label} window — drag the bar to move, drag a corner to resize; arrow keys move, Alt plus arrows resize`}
         onPointerDown={start('move')} onPointerMove={drag} onPointerUp={end} onPointerCancel={end} onKeyDown={key}>
         <span>{label}</span>
