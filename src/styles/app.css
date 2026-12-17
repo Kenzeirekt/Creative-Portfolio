@@ -217,3 +217,19 @@ body.intro-reveal .reveal-window{animation:window-open .58s cubic-bezier(.2,.8,.
   pointer-events:none;
 }
 .win.ref.zw .win-bar{background:var(--win)}
+
+
+/* Actual transparent viewport: page atmosphere + two character layers only. */
+.win.ref.zw .zbody{position:relative;overflow:hidden;background:transparent!important}
+.win.ref.zw .window-background{position:absolute;pointer-events:none;background:
+ radial-gradient(38% 50% at 74% 30%,rgba(47,185,162,.30),transparent 70%),
+ radial-gradient(34% 44% at 12% 18%,rgba(185,168,240,.40),transparent 70%),
+ radial-gradient(30% 40% at 40% 92%,rgba(245,160,205,.30),transparent 70%),
+ radial-gradient(26% 36% at 94% 80%,rgba(126,200,255,.32),transparent 70%),
+ radial-gradient(22% 30% at 52% 6%,rgba(255,226,170,.34),transparent 70%),
+ radial-gradient(18% 24% at 30% 55%,rgba(255,255,255,.7),transparent 70%),
+ conic-gradient(from 210deg at 68% 42%,rgba(255,255,255,0) 0deg,rgba(150,230,255,.20) 60deg,rgba(255,190,235,.22) 120deg,rgba(255,245,190,.18) 180deg,rgba(160,255,215,.20) 240deg,rgba(255,255,255,0) 300deg)}
+.win.ref.zw .window-original,.win.ref.zw .window-art{position:absolute;display:block;max-width:none;height:auto;pointer-events:none}
+.win.ref.zw .window-art{z-index:1}
+.win.ref.zw .window-original{z-index:2}
+.win.ref.zw .win-bar{background:var(--win)}
