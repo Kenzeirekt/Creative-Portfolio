@@ -112,3 +112,14 @@ ul,ol{list-style:none;padding:0}:focus-visible{outline:2px solid var(--tx);outli
  .hero-id,.hero-copy{position:relative;left:auto;bottom:auto;max-width:none;pointer-events:auto}}
 @media(max-width:480px){:root{--inset:6px}.mason{columns:1}.cats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero .win{transform:none}}
+
+
+/* Initial portfolio loading screen */
+.intro-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#101014;color:#f8f8ff;padding:24px;animation:loader-in .25s ease-out both}
+.intro-loader__inner{width:min(540px,calc(100vw - 48px))}
+.intro-loader__meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:500 14px/1.3 var(--mono);letter-spacing:.015em}
+.intro-loader__track{height:40px;padding:3px;border:1px solid rgba(248,248,255,.9);border-radius:7px;background:transparent;overflow:hidden}
+.intro-loader__fill{height:100%;border-radius:3px;background:#f8f8ff;transition:width .045s linear}
+.intro-loader__signature{display:block;margin-top:12px;text-align:right;color:rgba(248,248,255,.55);font:400 9px/1.4 var(--mono);letter-spacing:.12em}
+@keyframes loader-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.intro-loader{animation:none}.intro-loader__fill{transition:none}}
