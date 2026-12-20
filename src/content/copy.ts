@@ -47,9 +47,9 @@ export const copy = {
   form: {
     name: 'Name', email: 'Email address', type: 'Inquiry type', message: 'Message',
     messagePlaceholder: '[Describe your idea, references, deadline and budget]',
-    send: 'Send', sending: 'Sending…', success: 'Thank you — your message was sent.',
+    send: 'Send', sending: 'Sending…', success: 'Your email app should open with your message ready to send.',
     sendError: 'The message could not be sent. Please try again or message me on Instagram.',
-    notConnected: '[Form not connected yet — set formEndpoint in src/content/site.ts. Until then it cannot send, so use Instagram.]',
+    notConnected: 'Email contact is not configured yet. Please use the social links below.',
     errName: 'Please enter your name.', errEmail: 'Please enter a valid email address.', errMessage: 'Please write at least a short message (10+ characters).',
   },
   footer: { rights: 'All artwork is the artist’s own.' },
