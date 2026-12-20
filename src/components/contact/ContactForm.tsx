@@ -7,7 +7,7 @@ export function ContactForm() {
   const [v, setV] = useState({ name: '', email: '', type: inquiryTypes[0], message: '', _gotcha: '' })
   const [err, setErr] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<Status>('idle')
-  const connected = !!site.formEndpoint
+  const connected = !!site.formEndpoint || !!site.email
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setV({ ...v, [k]: e.target.value })
   const validate = () => {
     const e: Record<string, string> = {}
@@ -21,9 +21,17 @@ export function ContactForm() {
     if (!connected || !validate() || v._gotcha) return
     setStatus('sending')
     try {
-      const r = await fetch(site.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: v.name, email: v.email, inquiry: v.type, message: v.message }) })
-      if (!r.ok) throw new Error(String(r.status))
-      setStatus('ok'); setV({ name: '', email: '', type: inquiryTypes[0], message: '', _gotcha: '' })
+      if (site.formEndpoint) {
+        const r = await fetch(site.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: v.name, email: v.email, inquiry: v.type, message: v.message }) })
+        if (!r.ok) throw new Error(String(r.status))
+        setStatus('ok')
+      } else if (site.email) {
+        const subject = encodeURIComponent(`Portfolio inquiry: ${v.type}`)
+        const body = encodeURIComponent(`Name: ${v.name}\nReply email: ${v.email}\nInquiry: ${v.type}\n\n${v.message}`)
+        window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
+        setStatus('ok')
+      }
+      setV({ name: '', email: '', type: inquiryTypes[0], message: '', _gotcha: '' })
     } catch { setStatus('error') }
   }
   if (status === 'ok') return <p className="ok" role="status">{copy.form.success}</p>
