@@ -5,7 +5,7 @@ export type CatKey = 'illustration' | 'character' | 'graphic' | 'comics' | 'merc
 export interface Work {
   id: string; title: string; src?: string; w: number; h: number
   categories: CatKey[]; type: WorkType; year?: string; description?: string
-  client?: string; role?: string; featured?: boolean; alt: string; link?: string; pages?: string[]
+  client?: string; role?: string; featured?: boolean; alt: string; link?: string
   placeholder?: boolean
 }
 export const typeFilters: { key: 'all' | WorkType; label: string }[] = [
