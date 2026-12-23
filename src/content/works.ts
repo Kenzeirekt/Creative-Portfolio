@@ -1,6 +1,6 @@
 // ===== WORKS ARCHIVE, FILTERS AND HOME CATEGORY PANELS =====
 import { img } from './assets'
-export type WorkType = 'commissioned' | 'original' | 'fanart'
+export type WorkType = 'commissioned' | 'original' | 'fanart' | 'storyboarding'
 export type CatKey = 'illustration' | 'character' | 'graphic' | 'comics' | 'merch' | 'motion'
 export interface Work {
   id: string; title: string; src?: string; w: number; h: number
@@ -9,10 +9,14 @@ export interface Work {
   placeholder?: boolean
 }
 export const typeFilters: { key: 'all' | WorkType; label: string }[] = [
-  { key: 'all', label: 'All' }, { key: 'commissioned', label: 'Commissioned' }, { key: 'original', label: 'Original' }, { key: 'fanart', label: 'Fan Art' }]
+  { key: 'all', label: 'All' }, { key: 'original', label: 'Original Designs' }, { key: 'fanart', label: 'Fanart' }, { key: 'commissioned', label: 'Commissioned' }, { key: 'storyboarding', label: 'Storyboarding' }]
 export const catFilters: { key: 'all' | CatKey; label: string }[] = [
   { key: 'all', label: 'All' }, { key: 'illustration', label: 'Illustration' }, { key: 'character', label: 'Character Design' },
   { key: 'graphic', label: 'Graphic Design' }, { key: 'comics', label: 'Comics' }, { key: 'merch', label: 'Merchandise / Promo' }, { key: 'motion', label: 'Motion Studies' }]
+// WORK ORGANISATION GUIDE:
+// Set each artwork's `type` to exactly one of: 'original', 'fanart', 'commissioned', or 'storyboarding'.
+// The Works page filters directly from this field. Keep `title` as the artwork's display name.
+// To add a storyboard, use type: 'storyboarding'. Category tags remain available for home-page groupings.
 export const works: Work[] = [
   { id: 'wednesday', title: 'Wednesday Addams', src: img.wednesday, w: 1800, h: 1800, categories: ['illustration'], type: 'fanart', featured: true, description: 'Digital painting made in Clip Studio Paint.', alt: 'Digital painting of Wednesday Addams in a black ruffled dress against a smoky blue background' },
   { id: 'hero', title: 'Original Character', src: img.hero, w: 1600, h: 1600, categories: ['character', 'illustration'], type: 'original', featured: true, alt: 'Blue-haired fighter in a purple top and wide dark trousers, mid-leap, partly rendered over sketch lines' },
@@ -34,7 +38,7 @@ export const works: Work[] = [
   { id: 'yoori', title: 'Yuri - Sketch', src: img.yoori, w: 1600, h: 1200, categories: ['illustration', 'character'], type: 'original', alt: 'Expressive red-orange character portrait wearing dark red glasses' },
   { id: 'odmike', title: 'odmike (Commission)', src: img.odmike, w: 1920, h: 1920, categories: ['illustration', 'character'], type: 'commissioned', alt: 'Commissioned character portrait of a blond man with glasses and a moustache' },
 
-  { id: 'ph-comic', title: '[Comic page]', w: 3, h: 4, categories: ['comics'], type: 'original', placeholder: true, alt: 'Placeholder for a comic page' },
+  { id: 'ph-comic', title: '[Comic page]', w: 3, h: 4, categories: ['comics'], type: 'storyboarding', placeholder: true, alt: 'Placeholder for a comic page' },
   { id: 'ph-motion', title: '[Motion study]', w: 16, h: 9, categories: ['motion'], type: 'original', placeholder: true, alt: 'Placeholder for a motion study' },
 ]
 export const categories: { key: CatKey | 'commissions'; title: string; desc: string; image?: string; to: string }[] = [
