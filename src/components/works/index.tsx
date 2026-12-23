@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { X, ChevronLeft, ChevronRight, Layers3 } from 'lucide-react'
 import { copy, typeFilters, type Work, type WorkType } from '../../content'
 
