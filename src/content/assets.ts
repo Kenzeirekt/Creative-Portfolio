@@ -20,5 +20,13 @@ export const img = {
   jahsded: A + 'commissioned/jahsded-banner.webp',
   yougesh1: A + 'commissioned/yougesh-1.webp',
   yougesh2: A + 'commissioned/yougesh-2.webp',
+  eliClark: A + 'fanart/Eli Clark - identity V.webp',
+  midariya: A + 'fanart/midariya ikishima.webp',
+  doomslayer: A + 'fanart/The Doomslayer - Doom.webp',
+  oneForAll: A + 'fanart/One for All - MHA.webp',
+  tanjiro: A + 'fanart/Kamado Tanjiro - Demon Slayer.webp',
+  karasunoSeniors: A + 'fanart/Karasuno Seniors - haikyuu!!.jpeg',
+  hinataShoyo: A + 'fanart/Hinata Shoyo - haikyuu!!.webp',
+  kugisakiNobara: A + 'fanart/Kugisaki Nobara - JJK.webp',
   contactSticker: A + 'fanart/wednesday-addams.webp',
 }
