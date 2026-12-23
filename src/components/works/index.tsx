@@ -1,15 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
-import { catFilters, copy, typeFilters, type CatKey, type Work, type WorkType } from '../../content'
+import { copy, typeFilters, type Work, type WorkType } from '../../content'
 
-export function WorkFilter({ type, cat, setType, setCat }: { type: string; cat: string; setType: (k: 'all' | WorkType) => void; setCat: (k: 'all' | CatKey) => void }) {
+export function WorkFilter({ type, setType }: { type: string; setType: (k: 'all' | WorkType) => void }) {
   return (
     <div className="filters">
-      <div role="group" aria-label="Project type" className="fg">
+      <div role="group" aria-label="Artwork type" className="fg">
         {typeFilters.map(f => <button key={f.key} aria-pressed={type === f.key} className={type === f.key ? 'on' : ''} onClick={() => setType(f.key)}>{f.label}</button>)}
-      </div>
-      <div role="group" aria-label="Creative category" className="fg">
-        {catFilters.map(f => <button key={f.key} aria-pressed={cat === f.key} className={cat === f.key ? 'on' : ''} onClick={() => setCat(f.key)}>{f.label}</button>)}
       </div>
     </div>
   )
