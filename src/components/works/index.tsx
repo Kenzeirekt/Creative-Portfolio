@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight, Layers3 } from 'lucide-react'
 import { copy, typeFilters, type Work, type WorkType } from '../../content'
 
 export function WorkFilter({ type, setType }: { type: string; setType: (k: 'all' | WorkType) => void }) {
@@ -19,7 +19,7 @@ export function ArtworkItem({ w, onOpen, eager }: { w: Work; onOpen?: () => void
   return (
     <figure className="item">
       <button onClick={onOpen} aria-label={`Open ${w.title}`} style={{ aspectRatio: `${w.w}/${w.h}` }}>
-        <img src={w.src} alt={w.alt} width={w.w} height={w.h} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <img src={w.src} alt={w.alt} width={w.w} height={w.h} loading={eager ? 'eager' : 'lazy'} decoding="async" /><span className="multi-page-mark" aria-label="3 pages" title="3 pages"><Layers3 size={22} strokeWidth={2.4} /></span>
       </button>{meta}
     </figure>)
 }
@@ -33,8 +33,6 @@ export function ArtworkLightbox({ items, id, setId }: { items: Work[]; id: strin
   const list = items.filter(i => i.src && !i.placeholder)
   const idx = list.findIndex(i => i.id === id)
   const closeRef = useRef<HTMLButtonElement>(null)
-  const [page, setPage] = useState(0)
-  useEffect(() => { setPage(0) }, [id])
   const go = (d: number) => setId(list[(idx + d + list.length) % list.length].id)
   useEffect(() => {
     if (idx < 0) return
@@ -55,8 +53,7 @@ export function ArtworkLightbox({ items, id, setId }: { items: Work[]; id: strin
       <button ref={closeRef} className="lb-x" aria-label="Close" onClick={() => setId(null)}><X size={18} /></button>
       {list.length > 1 && <button className="lb-n l" aria-label="Previous artwork" onClick={e => { e.stopPropagation(); go(-1) }}><ChevronLeft size={18} /></button>}
       <div className={pages?.length ? "lb-in lb-in-story" : "lb-in"} onClick={e => e.stopPropagation()}>
-        <img src={pages?.[page] ?? w.src} alt={w.alt} width={w.w} height={w.h} />
-        {pages && pages.length > 1 && <nav className="story-pages" aria-label="Crimson Mist pages"><button type="button" onClick={() => setPage(p => (p + pages.length - 1) % pages.length)}>← Previous</button><span>PAGE {page + 1} / {pages.length}</span><button type="button" onClick={() => setPage(p => (p + 1) % pages.length)}>Next →</button></nav>}
+        {pages && pages.length > 1 ? <div className="story-page-stack">{pages.map((src, i) => <img key={src} src={src} alt={`${w.title} — page ${i + 1}`} width={w.w} height={w.h} loading={i === 0 ? "eager" : "lazy"} />)}</div> : <img src={w.src} alt={w.alt} width={w.w} height={w.h} />}
         <div className="lb-meta"><h2>{w.title}</h2>
           <p>{w.type}{w.year ? ` · ${w.year}` : ''}{w.client ? ` · ${w.client}` : ''}{w.role ? ` · ${w.role}` : ''}</p>
           {w.description && <p>{w.description}</p>}{w.link && <p><a href={w.link} target="_blank" rel="noreferrer">{copy.works.viewProject}</a></p>}</div>
