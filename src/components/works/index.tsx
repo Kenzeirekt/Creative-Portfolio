@@ -49,13 +49,14 @@ export function ArtworkLightbox({ items, id, setId }: { items: Work[]; id: strin
   })
   if (idx < 0) return null
   const w = list[idx]
+  const pages = w.pages ?? (w.id === 'crimson-mist' ? ['./assets/storyboarding/Crimson Mist page1.jpeg', './assets/storyboarding/Crimson Mist page2.jpeg', './assets/storyboarding/Crimson Mist page3.jpeg'] : undefined)
   return (
     <div className="lb" role="dialog" aria-modal="true" aria-label={w.title} onClick={() => setId(null)}>
       <button ref={closeRef} className="lb-x" aria-label="Close" onClick={() => setId(null)}><X size={18} /></button>
       {list.length > 1 && <button className="lb-n l" aria-label="Previous artwork" onClick={e => { e.stopPropagation(); go(-1) }}><ChevronLeft size={18} /></button>}
-      <div className={w.pages?.length ? "lb-in lb-in-story" : "lb-in"} onClick={e => e.stopPropagation()}>
-        <img src={w.pages?.[page] ?? w.src} alt={w.alt} width={w.w} height={w.h} />
-        {w.pages && w.pages.length > 1 && <nav className="story-pages" aria-label="Crimson Mist pages"><button type="button" onClick={() => setPage(p => (p + w.pages!.length - 1) % w.pages!.length)}>← Previous</button><span>PAGE {page + 1} / {w.pages.length}</span><button type="button" onClick={() => setPage(p => (p + 1) % w.pages!.length)}>Next →</button></nav>}
+      <div className={pages?.length ? "lb-in lb-in-story" : "lb-in"} onClick={e => e.stopPropagation()}>
+        <img src={pages?.[page] ?? w.src} alt={w.alt} width={w.w} height={w.h} />
+        {pages && pages.length > 1 && <nav className="story-pages" aria-label="Crimson Mist pages"><button type="button" onClick={() => setPage(p => (p + pages.length - 1) % pages.length)}>← Previous</button><span>PAGE {page + 1} / {pages.length}</span><button type="button" onClick={() => setPage(p => (p + 1) % pages.length)}>Next →</button></nav>}
         <div className="lb-meta"><h2>{w.title}</h2>
           <p>{w.type}{w.year ? ` · ${w.year}` : ''}{w.client ? ` · ${w.client}` : ''}{w.role ? ` · ${w.role}` : ''}</p>
           {w.description && <p>{w.description}</p>}{w.link && <p><a href={w.link} target="_blank" rel="noreferrer">{copy.works.viewProject}</a></p>}</div>
