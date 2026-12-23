@@ -5,7 +5,7 @@ export type CatKey = 'illustration' | 'character' | 'graphic' | 'comics' | 'merc
 export interface Work {
   id: string; title: string; src?: string; w: number; h: number
   categories: CatKey[]; type: WorkType; year?: string; description?: string
-  client?: string; role?: string; featured?: boolean; alt: string; link?: string
+  client?: string; role?: string; featured?: boolean; alt: string; link?: string; pages?: string[]
   placeholder?: boolean
 }
 export const typeFilters: { key: 'all' | WorkType; label: string }[] = [
@@ -52,6 +52,7 @@ export const works: Work[] = [
   { id: 'yoori', title: 'Yuri - Sketch', src: img.yoori, w: 1600, h: 1200, categories: ['illustration', 'character'], type: 'original', alt: 'Expressive red-orange character portrait wearing dark red glasses' },
   { id: 'odmike', title: 'odmike (Commission)', src: img.odmike, w: 1920, h: 1920, categories: ['illustration', 'character'], type: 'commissioned', alt: 'Commissioned character portrait of a blond man with glasses and a moustache' },
 
+  { id: 'crimson-mist', title: 'Crimson Mist', src: './assets/storyboarding/Crimson Mist page1.jpeg', pages: ['./assets/storyboarding/Crimson Mist page1.jpeg', './assets/storyboarding/Crimson Mist page2.jpeg', './assets/storyboarding/Crimson Mist page3.jpeg'], w: 968, h: 1600, categories: ['comics'], type: 'storyboarding', description: 'A three-page manga storyboard sequence.', alt: 'Crimson Mist manga storyboard cover page with title lettering, sword imagery and opening panels' },
   { id: 'ph-comic', title: '[Comic page]', w: 3, h: 4, categories: ['comics'], type: 'storyboarding', placeholder: true, alt: 'Placeholder for a comic page' },
   { id: 'ph-motion', title: '[Motion study]', w: 16, h: 9, categories: ['motion'], type: 'original', placeholder: true, alt: 'Placeholder for a motion study' },
 ]
