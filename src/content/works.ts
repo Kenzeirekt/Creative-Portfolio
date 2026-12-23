@@ -33,8 +33,8 @@ export const works: Work[] = [
   { id: 'irisu', title: 'Portrait Sketch', src: img.irisu, w: 1920, h: 1920, categories: ['illustration', 'character'], type: 'original', alt: 'Red pencil-style portrait sketch of a woman with flowing hair and a pendant' },
   { id: 'jahsded-pfp', title: 'Jahsded (Commission)', src: img.jahsdedPfp, w: 1600, h: 1600, categories: ['illustration', 'character'], type: 'commissioned', alt: 'Stylised profile portrait of a blond man wearing glasses and a blue jacket' },
   { id: 'kaeya', title: 'Kaeya', src: img.kaeya, w: 1920, h: 1920, categories: ['illustration'], type: 'fanart', alt: 'Anime-inspired illustration of a blond martial artist raising a fist against a bright cloud-filled sky' },
-  { id: 'skibidi', title: 'Afton PFP (Commission)', src: img.skibidi, w: 1920, h: 1920, categories: ['illustration'], type: 'original', alt: 'Blue-haired anime character portrait with bright icy blue accents' },
-  { id: 'thank-you-card', title: 'Thank You Card', src: img.thankYouCard, w: 1448, h: 2048, categories: ['graphic', 'merch'], type: 'commissioned', alt: 'Bright illustrated thank-you card design with bold colourful lettering and playful creative objects' },
+  { id: 'skibidi', title: 'Afton PFP (Commission)', src: img.skibidi, w: 1920, h: 1920, categories: ['illustration'], type: 'commissioned', alt: 'Blue-haired anime character portrait with bright icy blue accents' },
+  { id: 'thank-you-card', title: 'Thank You Card', src: img.thankYouCard, w: 1448, h: 2048, categories: ['graphic', 'merch'], type: 'original', alt: 'Bright illustrated thank-you card design with bold colourful lettering and playful creative objects' },
   { id: 'yoori', title: 'Yuri - Sketch', src: img.yoori, w: 1600, h: 1200, categories: ['illustration', 'character'], type: 'original', alt: 'Expressive red-orange character portrait wearing dark red glasses' },
   { id: 'odmike', title: 'odmike (Commission)', src: img.odmike, w: 1920, h: 1920, categories: ['illustration', 'character'], type: 'commissioned', alt: 'Commissioned character portrait of a blond man with glasses and a moustache' },
 
