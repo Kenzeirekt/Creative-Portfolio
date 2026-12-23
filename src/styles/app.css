@@ -348,5 +348,4 @@ html[data-theme="dark"] .hdr{background:transparent!important}
 .hero .mk.m-a{left:11%!important;top:12%!important}
 @media(max-width:900px){.hero-corner-mark{top:12px!important;left:12px!important}.hero .mk.m-a{top:12%!important}}
 
-.story-pages{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 4px;flex-wrap:wrap}.story-pages button{border:1px solid var(--bd);border-radius:999px;background:var(--win);color:var(--tx);padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}.story-pages button:hover,.story-pages button:focus-visible{background:var(--tx);color:var(--bg);outline:2px solid var(--tx);outline-offset:2px}.story-pages span{font-size:11px;letter-spacing:.08em;color:var(--t2);min-width:82px;text-align:center}
 
