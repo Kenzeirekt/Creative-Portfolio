@@ -1,5 +1,5 @@
 // ===== CENTRAL CONTENT — edit here; components never hold content =====
-export type WorkType = 'commissioned' | 'original' | 'fanart'
+export type WorkType = 'commissioned' | 'original' | 'fanart' | 'storyboarding'
 export type CatKey = 'illustration' | 'character' | 'graphic' | 'comics' | 'merch' | 'motion'
 export interface Work {
   id: string; title: string; src?: string; w: number; h: number
@@ -25,7 +25,7 @@ export const socials = [
 ]
 export const nav = [{ to: '/', label: 'HOME' }, { to: '/works', label: 'WORKS' }, { to: '/profile', label: 'PROFILE' }, { to: '/contact', label: 'CONTACT' }]
 export const typeFilters: { key: 'all' | WorkType; label: string }[] = [
-  { key: 'all', label: 'All' }, { key: 'commissioned', label: 'Commissioned' }, { key: 'original', label: 'Original' }, { key: 'fanart', label: 'Fan Art' }]
+  { key: 'all', label: 'All' }, { key: 'original', label: 'Original Designs' }, { key: 'fanart', label: 'Fanart' }, { key: 'commissioned', label: 'Commissioned' }, { key: 'storyboarding', label: 'Storyboarding' }]
 export const catFilters: { key: 'all' | CatKey; label: string }[] = [
   { key: 'all', label: 'All' }, { key: 'illustration', label: 'Illustration' }, { key: 'character', label: 'Character Design' },
   { key: 'graphic', label: 'Graphic Design' }, { key: 'comics', label: 'Comics' }, { key: 'merch', label: 'Merchandise / Promo' }, { key: 'motion', label: 'Motion Studies' }]
