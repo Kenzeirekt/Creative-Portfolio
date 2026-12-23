@@ -350,5 +350,11 @@ html[data-theme="dark"] .hdr{background:transparent!important}
 
 .story-pages{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 4px;flex-wrap:wrap}.story-pages button{border:1px solid var(--bd);border-radius:999px;background:var(--win);color:var(--tx);padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}.story-pages button:hover,.story-pages button:focus-visible{background:var(--tx);color:var(--bg);outline:2px solid var(--tx);outline-offset:2px}.story-pages span{font-size:11px;letter-spacing:.08em;color:var(--t2);min-width:82px;text-align:center}
 
-/* Keep storyboard page navigation visible without scrolling the lightbox */
-.lb-in-story{max-height:94vh;overflow-y:auto;align-content:center}.lb-in-story>img{max-height:62vh}.lb-in-story .story-pages{margin:8px auto 2px;position:relative;z-index:2}
+/* Multi-page storyboard thumbnails and vertically scrollable page viewer */
+.item>button{position:relative}
+.multi-page-mark{position:absolute;top:10px;right:10px;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(20,20,20,.22);border-radius:9px;background:rgba(255,255,255,.9);color:#202027;box-shadow:0 2px 8px rgba(0,0,0,.16);pointer-events:none}
+.story-page-stack{display:flex;flex-direction:column;gap:14px;align-items:center;width:100%}
+.story-page-stack img{display:block;width:auto;height:auto;max-width:100%;max-height:none;margin:0 auto;border:1px solid var(--bd);background:#fff}
+.lb-in-story{max-height:94vh;overflow-y:auto;align-content:start;padding:10px 8px 24px;scrollbar-gutter:stable}
+.lb-in-story .story-page-stack img{max-height:none;width:auto;max-width:min(820px,80vw)}
+.lb-in-story .lb-meta{padding:8px 0 4px}
