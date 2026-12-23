@@ -19,7 +19,7 @@ export function ArtworkItem({ w, onOpen, eager }: { w: Work; onOpen?: () => void
   return (
     <figure className="item">
       <button onClick={onOpen} aria-label={`Open ${w.title}`} style={{ aspectRatio: `${w.w}/${w.h}` }}>
-        <img src={w.src} alt={w.alt} width={w.w} height={w.h} loading={eager ? 'eager' : 'lazy'} decoding="async" /><span className="multi-page-mark" aria-label="3 pages" title="3 pages"><Layers3 size={22} strokeWidth={2.4} /></span>
+        <img src={w.src} alt={w.alt} width={w.w} height={w.h} loading={eager ? 'eager' : 'lazy'} decoding="async" />{w.pages && w.pages.length > 1 && <span className="multi-page-mark" aria-label={`${w.pages.length} pages`} title={`${w.pages.length} pages`}><Layers3 size={22} strokeWidth={2.4} /></span>}
       </button>{meta}
     </figure>)
 }
