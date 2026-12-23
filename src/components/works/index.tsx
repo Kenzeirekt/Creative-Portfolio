@@ -51,7 +51,7 @@ export function ArtworkLightbox({ items, id, setId }: { items: Work[]; id: strin
     <div className="lb" role="dialog" aria-modal="true" aria-label={w.title} onClick={() => setId(null)}>
       <button ref={closeRef} className="lb-x" aria-label="Close" onClick={() => setId(null)}><X size={18} /></button>
       {list.length > 1 && <button className="lb-n l" aria-label="Previous artwork" onClick={e => { e.stopPropagation(); go(-1) }}><ChevronLeft size={18} /></button>}
-      <div className={pages?.length ? "lb-in lb-in-story" : "lb-in"} onClick={e => e.stopPropagation()}>
+      <div className="lb-in" onClick={e => e.stopPropagation()}>
         <img src={w.src} alt={w.alt} width={w.w} height={w.h} />
         <div className="lb-meta"><h2>{w.title}</h2>
           <p>{w.type}{w.year ? ` · ${w.year}` : ''}{w.client ? ` · ${w.client}` : ''}{w.role ? ` · ${w.role}` : ''}</p>
