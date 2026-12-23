@@ -28,5 +28,11 @@ export const img = {
   karasunoSeniors: A + 'fanart/Karasuno Seniors - haikyuu!!.jpeg',
   hinataShoyo: A + 'fanart/Hinata Shoyo - haikyuu!!.webp',
   kugisakiNobara: A + 'fanart/Kugisaki Nobara - JJK.webp',
+  martialMonk: A + 'original-designs/martial monk.webp',
+  existence: A + 'original-designs/existence.webp',
+  halloween21: A + "original-designs/halloween '21.webp",
+  newYears: A + 'original-designs/new years.webp',
+  demonfallClan: A + 'original-designs/demonfall clan.webp',
+  doodlebrain: A + 'original-designs/Doodlebrain.webp',
   contactSticker: A + 'fanart/wednesday-addams.webp',
 }
