@@ -55,8 +55,6 @@ export const works: Work[] = [
   { id: 'crimson-mist-page-1', title: 'Crimson Mist — Page 1', src: './assets/storyboarding/Crimson Mist page1.jpeg', w: 968, h: 1600, categories: ['comics'], type: 'storyboarding', description: 'Manga storyboard — opening page.', alt: 'Crimson Mist storyboard first page with title, sword imagery and opening panels' },
   { id: 'crimson-mist-page-2', title: 'Crimson Mist — Page 2', src: './assets/storyboarding/Crimson Mist page2.jpeg', w: 968, h: 1600, categories: ['comics'], type: 'storyboarding', description: 'Manga storyboard — second page.', alt: 'Crimson Mist storyboard second page showing a multi-panel sword fight sequence' },
   { id: 'crimson-mist-page-3', title: 'Crimson Mist — Page 3', src: './assets/storyboarding/Crimson Mist page3.jpeg', w: 968, h: 1600, categories: ['comics'], type: 'storyboarding', description: 'Manga storyboard — third page.', alt: 'Crimson Mist storyboard third page continuing the sword fight sequence' },
-  { id: 'ph-comic', title: '[Comic page]', w: 3, h: 4, categories: ['comics'], type: 'storyboarding', placeholder: true, alt: 'Placeholder for a comic page' },
-  { id: 'ph-motion', title: '[Motion study]', w: 16, h: 9, categories: ['motion'], type: 'original', placeholder: true, alt: 'Placeholder for a motion study' },
 ]
 export const categories: { key: CatKey | 'commissions'; title: string; desc: string; image?: string; to: string }[] = [
   { key: 'illustration', title: 'Illustration', desc: 'Digital paintings, portraits and personal pieces.', image: img.wednesday, to: '/works?cat=illustration' },
