@@ -24,8 +24,7 @@ export default function Profile() {
         <ol className="proc">{process.map(s => <li key={s}>{s}</li>)}</ol>
         <p className="lab">{t.process.note}</p></section>
 
-      <section className="blk two" data-tone="profile"><div><SectionHeading title={t.tools.title} label={t.tools.label} /><ul className="tags">{tools.map(x => <li key={x}>{x}</li>)}</ul>
-        <p className="lab">{t.tools.note}</p></div>
+      <section className="blk two" data-tone="profile"><div><SectionHeading title={t.tools.title} label={t.tools.label} /><div className="tool-experience">{tools.map(x => <p className="body" key={x.label}><strong>{x.label}</strong> {x.items}</p>)}</div></div>
 </section>
 
       <section className="blk" data-tone="selected"><SectionHeading title={t.selected.title} label={t.selected.label} />
