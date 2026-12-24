@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArtWindow, MascotDecoration, SectionHeading, SocialLinks } from '../components/common'
 import { ArtworkItem, ArtworkLightbox } from '../components/works'
 import { useTitle } from '../hooks/useTitle'
-import { bio, copy, img, process, site, timeline, tools, works } from '../content'
+import { bio, copy, img, process, site, tools, works } from '../content'
 
 export default function Profile() {
   useTitle(copy.meta.profile)
@@ -26,8 +26,7 @@ export default function Profile() {
 
       <section className="blk two" data-tone="profile"><div><SectionHeading title={t.tools.title} label={t.tools.label} /><ul className="tags">{tools.map(x => <li key={x}>{x}</li>)}</ul>
         <p className="lab">{t.tools.note}</p></div>
-        <div><SectionHeading title={t.history.title} label={t.history.label} />
-          <ul className="tl">{timeline.map((x, i) => <li key={i} className={x.placeholder ? 'ph-row' : ''}><span className="lab">{x.year ?? '—'}</span>{x.text}</li>)}</ul></div></section>
+</section>
 
       <section className="blk" data-tone="selected"><SectionHeading title={t.selected.title} label={t.selected.label} />
         <div className="mason">{sel.map(w => <ArtworkItem key={w.id} w={w} onOpen={() => setOpen(w.id)} />)}</div>
