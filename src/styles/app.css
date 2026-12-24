@@ -353,3 +353,35 @@ html[data-theme="dark"] .hdr{background:transparent!important}
 
 /* Keep the profile tools list consistent with the site's monospace typography. */
 .tool-experience .body{font-family:var(--mono)}
+
+
+/* Empty per-artwork hover note surface. Add text to each work's hoverNote field when ready. */
+.item .artwork-trigger{position:relative}
+.artwork-hover-note{
+  position:absolute;
+  left:10px;right:10px;bottom:10px;
+  min-height:58px;
+  padding:10px 12px;
+  border:1px solid rgba(80,80,100,.28);
+  border-radius:7px;
+  background:rgba(248,248,255,.88);
+  color:var(--tx);
+  font:400 11px/1.5 var(--mono);
+  text-align:left;
+  white-space:pre-wrap;
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity var(--dur),transform var(--dur);
+  pointer-events:none;
+  backdrop-filter:blur(8px);
+}
+.item .artwork-trigger:hover .artwork-hover-note,
+.item .artwork-trigger:focus-visible .artwork-hover-note{
+  opacity:1;transform:translateY(0);
+}
+html[data-theme="dark"] .artwork-hover-note{
+  background:rgba(27,29,41,.9);
+  border-color:rgba(170,179,207,.45);
+  color:var(--tx);
+}
+@media(prefers-reduced-motion:reduce){.artwork-hover-note{transition:none}}

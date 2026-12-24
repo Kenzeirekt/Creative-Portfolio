@@ -18,8 +18,9 @@ export function ArtworkItem({ w, onOpen, eager }: { w: Work; onOpen?: () => void
     <figure className="item ph" style={{ aspectRatio: `${w.w}/${w.h}` }}><div role="img" aria-label={w.alt}><b>{copy.works.placeholderTag}</b></div>{meta}</figure>)
   return (
     <figure className="item">
-      <button onClick={onOpen} aria-label={`Open ${w.title}`} style={{ aspectRatio: `${w.w}/${w.h}` }}>
+      <button className="artwork-trigger" onClick={onOpen} aria-label={`Open ${w.title}`} style={{ aspectRatio: `${w.w}/${w.h}` }}>
         <img src={w.src} alt={w.alt} width={w.w} height={w.h} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <span className="artwork-hover-note" aria-hidden="true">{w.hoverNote ?? ''}</span>
       </button>{meta}
     </figure>)
 }

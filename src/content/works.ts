@@ -4,7 +4,7 @@ export type WorkType = 'commissioned' | 'original' | 'fanart' | 'storyboarding'
 export type CatKey = 'illustration' | 'character' | 'graphic' | 'comics' | 'merch' | 'motion'
 export interface Work {
   id: string; title: string; src?: string; w: number; h: number
-  categories: CatKey[]; type: WorkType; year?: string; description?: string
+  categories: CatKey[]; type: WorkType; year?: string; description?: string; hoverNote?: string
   client?: string; role?: string; featured?: boolean; alt: string; link?: string
   placeholder?: boolean
 }
