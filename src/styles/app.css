@@ -349,3 +349,7 @@ html[data-theme="dark"] .hdr{background:transparent!important}
 @media(max-width:900px){.hero-corner-mark{top:12px!important;left:12px!important}.hero .mk.m-a{top:12%!important}}
 
 
+
+
+/* Keep the profile tools list consistent with the site's monospace typography. */
+.tool-experience .body{font-family:var(--mono)}
