@@ -355,33 +355,49 @@ html[data-theme="dark"] .hdr{background:transparent!important}
 .tool-experience .body{font-family:var(--mono)}
 
 
-/* Empty per-artwork hover note surface. Add text to each work's hoverNote field when ready. */
-.item .artwork-trigger{position:relative}
-.artwork-hover-note{
+/* Per-artwork hover note: a clearly visible, intentionally blank panel on hover. */
+.item .artwork-trigger{position:relative;isolation:isolate}
+.item .artwork-trigger>.artwork-hover-note{
+  display:block;
   position:absolute;
-  left:10px;right:10px;bottom:10px;
-  min-height:58px;
-  padding:10px 12px;
-  border:1px solid rgba(80,80,100,.28);
-  border-radius:7px;
-  background:rgba(248,248,255,.88);
+  z-index:5;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  height:clamp(64px,18%,112px);
+  min-height:64px;
+  padding:12px;
+  border:1px solid rgba(23,23,27,.55);
+  border-radius:6px;
+  background:rgba(248,248,255,.96);
+  box-shadow:0 5px 18px rgba(20,20,35,.16);
   color:var(--tx);
   font:400 11px/1.5 var(--mono);
   text-align:left;
   white-space:pre-wrap;
   opacity:0;
-  transform:translateY(6px);
-  transition:opacity var(--dur),transform var(--dur);
+  visibility:hidden;
+  transform:translateY(8px);
+  transition:opacity .18s ease,transform .18s ease,visibility .18s;
   pointer-events:none;
   backdrop-filter:blur(8px);
 }
-.item .artwork-trigger:hover .artwork-hover-note,
-.item .artwork-trigger:focus-visible .artwork-hover-note{
-  opacity:1;transform:translateY(0);
+.item .artwork-trigger:hover>.artwork-hover-note,
+.item .artwork-trigger:focus-visible>.artwork-hover-note{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
 }
-html[data-theme="dark"] .artwork-hover-note{
-  background:rgba(27,29,41,.9);
-  border-color:rgba(170,179,207,.45);
+html[data-theme="dark"] .item .artwork-trigger>.artwork-hover-note{
+  background:rgba(27,29,41,.97);
+  border-color:rgba(220,225,245,.65);
   color:var(--tx);
 }
-@media(prefers-reduced-motion:reduce){.artwork-hover-note{transition:none}}
+@media(hover:none){
+  .item .artwork-trigger:active>.artwork-hover-note{
+    opacity:1;visibility:visible;transform:translateY(0);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .item .artwork-trigger>.artwork-hover-note{transition:none}
+}
