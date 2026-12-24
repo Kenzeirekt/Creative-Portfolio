@@ -6,7 +6,11 @@ export const bio = [
   "As technology and software continue to evolve, I've found new ways to bring my creative interests together with engineering. I enjoy applying my design perspective to building practical, scalable software and web applications, while continuing to explore animation, visual storytelling, and character creation. To me, it's all connected — experimenting, learning, and finding new ways to bring ideas to life."
 ]
 export const process = ['Concept / brief', 'Sketch', 'Refining and background', 'Base coloring and lighting', 'Rendering', 'Export and delivery']
-export const tools = ['Clip Studio Paint']
+export const tools = [
+  { label: 'Digital Art tools experience:', items: 'Ibis Paint X, Medibang Paint, Krita, Clip Studio Paint Pro (Current)' },
+  { label: 'Animation tools experience:', items: 'FlipAClip, Krita' },
+  { label: 'Traditional experience:', items: 'Pencil sketching, Pen sketching, Soft and Oil Pastels, Colored pencils, Watercolor (Amateur)' },
+]
 export const timeline: { year?: string; text: string; placeholder?: boolean }[] = [
   { text: '[Add exhibition, commission milestone or collaboration — year optional]', placeholder: true },
   { text: '[Add another entry]', placeholder: true },
