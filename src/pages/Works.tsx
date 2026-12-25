@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { SectionHeading } from '../components/common'
-import { ArtworkGrid, ArtworkLightbox, WorkFilter } from '../components/works'
+import { ArtworkGrid, ArtworkLightbox, WorkFilter } from '../components/works/index'
 import { useTitle } from '../hooks/useTitle'
 import { copy, typeFilters, works, type WorkType } from '../content'
 

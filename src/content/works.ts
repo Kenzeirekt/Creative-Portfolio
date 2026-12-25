@@ -1,10 +1,11 @@
 // ===== WORKS ARCHIVE, FILTERS AND HOME CATEGORY PANELS =====
 import { img } from './assets'
+import type { HoverNoteTag } from './hoverNotes'
 export type WorkType = 'commissioned' | 'original' | 'fanart' | 'storyboarding'
 export type CatKey = 'illustration' | 'character' | 'graphic' | 'comics' | 'merch' | 'motion'
 export interface Work {
   id: string; title: string; src?: string; w: number; h: number
-  categories: CatKey[]; type: WorkType; year?: string; description?: string; hoverNote?: string
+  categories: CatKey[]; type: WorkType; year?: string; description?: string; hoverNote?: HoverNoteTag
   client?: string; role?: string; featured?: boolean; alt: string; link?: string
   placeholder?: boolean
 }
@@ -18,13 +19,13 @@ export const catFilters: { key: 'all' | CatKey; label: string }[] = [
 // The Works page filters directly from this field. Keep `title` as the artwork's display name.
 // To add a storyboard, use type: 'storyboarding'. Category tags remain available for home-page groupings.
 export const works: Work[] = [
-  { id: 'wednesday', title: 'Wednesday Addams', src: img.wednesday, w: 1800, h: 1800, categories: ['illustration'], type: 'fanart', featured: true, description: 'Digital painting made in Clip Studio Paint.', alt: 'Digital painting of Wednesday Addams in a black ruffled dress against a smoky blue background' },
-  { id: 'hero', title: 'Original Character', src: img.hero, w: 1600, h: 1600, categories: ['character', 'illustration'], type: 'original', featured: true, alt: 'Blue-haired fighter in a purple top and wide dark trousers, mid-leap, partly rendered over sketch lines' },
-  { id: 'leon-final', title: 'Leon (Commission)', src: img.leonFinal, w: 1600, h: 1600, categories: ['illustration', 'character'], type: 'commissioned', featured: true, alt: 'Low-angle illustration of a character with a thorn crown and tinted glasses against radiating red and gold lines' },
-  { id: 'leon-banner', title: 'Leon (Commission)', src: img.leonBanner, w: 2400, h: 960, categories: ['illustration', 'character'], type: 'commissioned', description: 'Sketch-stage banner.', alt: 'Pencil sketch banner of the same character with golden flowing brush strokes' },
-  { id: 'jahsded', title: 'Jahsded (Commission)', src: img.jahsded, w: 2400, h: 960, categories: ['illustration'], type: 'commissioned', featured: true, alt: 'Wide banner of a dark-haired man beside a blue armoured spirit under a red sky' },
-  { id: 'yougesh-1', title: 'Yougesh (Commission)', src: img.yougesh1, w: 1800, h: 1800, categories: ['illustration'], type: 'commissioned', description: 'Personalised portrait.', alt: 'Painted portrait of a smiling couple embracing in front of foliage and a white fence' },
-  { id: 'yougesh-2', title: 'Yougesh (Commission)', src: img.yougesh2, w: 2000, h: 1250, categories: ['illustration'], type: 'commissioned', alt: 'Ink and watercolour plum blossom branches with red flowers and gold accents' },
+  { id: 'wednesday', title: 'Wednesday Addams', src: img.wednesday, w: 1800, h: 1800, categories: ['illustration'], type: 'fanart', featured: true, description: 'Digital painting made in Clip Studio Paint.', alt: 'Digital painting of Wednesday Addams in a black ruffled dress against a smoky blue background', hoverNote: 'wednesday' },
+  { id: 'hero', title: 'Original Character', src: img.hero, w: 1600, h: 1600, categories: ['character', 'illustration'], type: 'original', featured: true, alt: 'Blue-haired fighter in a purple top and wide dark trousers, mid-leap, partly rendered over sketch lines', hoverNote: 'hero'},
+  { id: 'leon-final', title: 'Leon (Commission)', src: img.leonFinal, w: 1600, h: 1600, categories: ['illustration', 'character'], type: 'commissioned', featured: true, alt: 'Low-angle illustration of a character with a thorn crown and tinted glasses against radiating red and gold lines', hoverNote: 'leonFinal' },
+  { id: 'leon-banner', title: 'Leon (Commission)', src: img.leonBanner, w: 2400, h: 960, categories: ['illustration', 'character'], type: 'commissioned', description: 'Sketch-stage banner.', alt: 'Pencil sketch banner of the same character with golden flowing brush strokes', hoverNote: 'leonBanner'},
+  { id: 'jahsded', title: 'Jahsded (Commission)', src: img.jahsded, w: 2400, h: 960, categories: ['illustration'], type: 'commissioned', featured: true, alt: 'Wide banner of a dark-haired man beside a blue armoured spirit under a red sky', hoverNote: 'jahsded' },
+  { id: 'yougesh-1', title: 'Yougesh (Commission)', src: img.yougesh1, w: 1800, h: 1800, categories: ['illustration'], type: 'commissioned', description: 'Personalised portrait.', alt: 'Painted portrait of a smiling couple embracing in front of foliage and a white fence', hoverNote: 'yougesh1' },
+  { id: 'yougesh-2', title: 'Yougesh (Commission)', src: img.yougesh2, w: 2000, h: 1250, categories: ['illustration'], type: 'commissioned', alt: 'Ink and watercolour plum blossom branches with red flowers and gold accents', hoverNote: 'yougesh2' },
 
   { id: 'vergil', title: 'Vergil', src: img.vergil, w: 1920, h: 1920, categories: ['illustration'], type: 'fanart', alt: 'Fan illustration of a white-haired swordsman with vivid cyan eyes holding a katana against a deep blue background' },
   { id: 'yelan', title: 'Yelan', src: img.yelan, w: 1920, h: 1920, categories: ['illustration'], type: 'fanart', alt: 'Colourful anime-style illustration of a blue-haired woman surrounded by flowing aqua effects' },

@@ -18,6 +18,7 @@ ul,ol{list-style:none;padding:0}:focus-visible{outline:2px solid var(--tx);outli
 .social a:hover{background:var(--tx);color:var(--bg)}.hs{justify-self:end}.mnav{display:none;justify-self:end}
 .burger{width:36px;height:36px;border:1px solid var(--bd);border-radius:50%;display:grid;place-items:center;background:var(--win)}
 .mmenu{position:absolute;right:var(--pad);top:56px;width:min(260px,80vw);border:1px solid var(--bd);border-radius:10px;background:var(--win);padding:14px;display:grid;gap:14px;animation:pop .2s}
+.mmenu[hidden]{display:none}
 .mmenu nav{display:grid;gap:4px}.mmenu nav a{padding:8px 12px;border-radius:8px}.mmenu nav a.on{background:var(--tx);color:var(--bg)}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}}
 .page{padding:0 var(--pad);animation:pg .35s}@keyframes pg{from{opacity:0}}
@@ -107,10 +108,12 @@ ul,ol{list-style:none;padding:0}:focus-visible{outline:2px solid var(--tx);outli
 }
 @media(max-width:900px){
  .hero{height:auto;display:grid;gap:12px;padding-bottom:10px}
+ .hero-bg{inset:-20px}
  .stage{position:relative;inset:auto;height:min(100vw,560px);width:min(100%,560px);margin:0 auto}
  .char{right:auto;left:0;width:100%}.g{left:0;top:0;width:100%;height:100%}.o1,.o2,.o3,.mk{display:none}
  .hero-id,.hero-copy{position:relative;left:auto;bottom:auto;max-width:none;pointer-events:auto}}
-@media(max-width:480px){:root{--inset:6px}.mason{columns:1}.cats{grid-template-columns:1fr}}
+@media(max-width:480px){:root{--inset:6px}.cats{grid-template-columns:1fr}}
+@media(max-width:360px){.mason{columns:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero .win{transform:none}}
 
 
@@ -355,17 +358,19 @@ html[data-theme="dark"] .hdr{background:transparent!important}
 .tool-experience .body{font-family:var(--mono)}
 
 
-/* Per-artwork hover note: a clearly visible, intentionally blank panel on hover. */
-.item .artwork-trigger{position:relative;isolation:isolate}
+/* Per-artwork hover note attached to the right edge of its image frame. */
+.item .artwork-trigger{position:relative;isolation:isolate;overflow:visible;padding:0;border:0}
+.item .artwork-trigger>img{border-radius:calc(var(--rw) - 1px)}
+.item .artwork-trigger::after{content:'';position:absolute;inset:0;border:1px solid var(--bd);border-radius:var(--rw);pointer-events:none;z-index:6}
+.item .artwork-trigger:hover,.item .artwork-trigger:focus-visible{z-index:10}
 .item .artwork-trigger>.artwork-hover-note{
   display:block;
   position:absolute;
   z-index:5;
-  left:12px;
-  right:12px;
-  bottom:12px;
-  height:clamp(64px,18%,112px);
-  min-height:64px;
+  left:calc(100% + 12px);
+  top:0;
+  bottom:0;
+  width:220px;
   padding:12px;
   border:1px solid rgba(23,23,27,.55);
   border-radius:6px;
@@ -377,16 +382,22 @@ html[data-theme="dark"] .hdr{background:transparent!important}
   white-space:pre-wrap;
   opacity:0;
   visibility:hidden;
-  transform:translateY(8px);
+  transform:translateX(-8px);
   transition:opacity .18s ease,transform .18s ease,visibility .18s;
-  pointer-events:none;
+  pointer-events:auto;
   backdrop-filter:blur(8px);
 }
+.item .artwork-trigger[data-note-side="left"]>.artwork-hover-note{
+  left:auto;
+  right:calc(100% + 12px);
+  transform:translateX(8px);
+}
+.artwork-mobile-note{display:none}
 .item .artwork-trigger:hover>.artwork-hover-note,
 .item .artwork-trigger:focus-visible>.artwork-hover-note{
   opacity:1;
   visibility:visible;
-  transform:translateY(0);
+  transform:translateX(0);
 }
 html[data-theme="dark"] .item .artwork-trigger>.artwork-hover-note{
   background:rgba(27,29,41,.97);
@@ -395,8 +406,21 @@ html[data-theme="dark"] .item .artwork-trigger>.artwork-hover-note{
 }
 @media(hover:none){
   .item .artwork-trigger:active>.artwork-hover-note{
-    opacity:1;visibility:visible;transform:translateY(0);
+    opacity:1;visibility:visible;transform:translateX(0);
   }
+}
+@media(max-width:700px){
+  .fg button{min-height:40px;padding:7px 14px}
+  .item .artwork-trigger{overflow:hidden}
+  .item .artwork-trigger>.artwork-hover-note{display:none}
+  .artwork-mobile-note{display:block;margin:6px 2px 0;padding:9px 10px;border:1px solid var(--bd);border-radius:var(--rw);background:var(--win);font:400 11px/1.5 var(--mono);color:var(--t2)}
+}
+@media(max-width:600px){
+  .lb{align-items:flex-start;padding:64px 12px 72px}
+  .lb-in{width:100%;max-width:100%;max-height:calc(100dvh - 136px)}
+  .lb-in img{max-height:58dvh}
+  .lb-x{top:12px;right:12px}
+  .lb-n{bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){
   .item .artwork-trigger>.artwork-hover-note{transition:none}

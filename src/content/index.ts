@@ -1,5 +1,6 @@
 export * from './site'
 export * from './assets'
 export * from './works'
+export * from './hoverNotes'
 export * from './profile'
 export * from './copy'

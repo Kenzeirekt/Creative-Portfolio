@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArtWindow, MascotDecoration, SectionHeading, SocialLinks } from '../components/common'
-import { ArtworkItem, ArtworkLightbox } from '../components/works'
+import { ArtworkItem, ArtworkLightbox } from '../components/works/index'
 import { useTitle } from '../hooks/useTitle'
 import { bio, copy, img, process, site, tools, works } from '../content'
 

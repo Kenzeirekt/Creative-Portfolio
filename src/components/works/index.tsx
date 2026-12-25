@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
-import { copy, typeFilters, type Work, type WorkType } from '../../content'
+import { copy, hoverNotes, typeFilters, type Work, type WorkType } from '../../content'
 
 export function WorkFilter({ type, setType }: { type: string; setType: (k: 'all' | WorkType) => void }) {
   return (
@@ -13,15 +13,26 @@ export function WorkFilter({ type, setType }: { type: string; setType: (k: 'all'
 }
 
 export function ArtworkItem({ w, onOpen, eager }: { w: Work; onOpen?: () => void; eager?: boolean }) {
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const [noteSide, setNoteSide] = useState<'left' | 'right'>('right')
+  const note = w.hoverNote ? hoverNotes[w.hoverNote] : undefined
+  const positionHoverNote = () => {
+    const trigger = triggerRef.current
+    if (!trigger) return
+    const spaceOnRight = window.innerWidth - trigger.getBoundingClientRect().right
+    setNoteSide(spaceOnRight < 232 ? 'left' : 'right')
+  }
   const meta = <figcaption><span>{w.title}</span><span>{w.type}{w.year ? ` · ${w.year}` : ''}</span></figcaption>
   if (w.placeholder || !w.src) return (
     <figure className="item ph" style={{ aspectRatio: `${w.w}/${w.h}` }}><div role="img" aria-label={w.alt}><b>{copy.works.placeholderTag}</b></div>{meta}</figure>)
   return (
     <figure className="item">
-      <button className="artwork-trigger" onClick={onOpen} aria-label={`Open ${w.title}`} style={{ aspectRatio: `${w.w}/${w.h}` }}>
+      <button ref={triggerRef} className="artwork-trigger" data-note-side={noteSide} onClick={onOpen} onPointerEnter={positionHoverNote} onFocus={positionHoverNote} aria-label={`Open ${w.title}`} style={{ aspectRatio: `${w.w}/${w.h}` }}>
         <img src={w.src} alt={w.alt} width={w.w} height={w.h} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-        <span className="artwork-hover-note" aria-hidden="true">{w.hoverNote ?? ''}</span>
-      </button>{meta}
+        <span className="artwork-hover-note" aria-hidden="true">{note}</span>
+      </button>
+      {note && <p className="artwork-mobile-note">{note}</p>}
+      {meta}
     </figure>)
 }
 
