@@ -15,6 +15,11 @@ export const hoverNotes = {
   greeny: 'Original character made while practicing coloring, layer, and brush techniques. ',
   irisu: "Original character sketch made to practice pencil brushes and sketching.",
   yoori: "Original sketch made referenced from a friend's roblox avatar, styled in my personal sketchy artstyle.",
+  thankyoucard: "Original doodle style thank you card made for personal use.",
+  newyears:"Original new years artwork made to celebrate the start of 2021.",
+  halloween21: "Original halloween artwork inspired by Haniel's designs from 'my dress up darling'."
+
+
 } as const
 
 export type HoverNoteTag = keyof typeof hoverNotes
