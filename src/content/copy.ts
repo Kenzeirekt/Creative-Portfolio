@@ -12,15 +12,15 @@ export const copy = {
     charAlt: 'Original character: a green-haired fighter in a purple cropped top with huge sleeves and dark wide trousers, caught mid-leap',
     figLabel: '+ fig.01',
     hint: '+ drag / resize the windows',
-    // draggable windows: size = fraction of the character width, at = [x, y] point of the character the window starts on
+    // Mobile layout values are normalized [left, top, width, body height] fractions of the stage.
     windows: [
       // Default desktop layout mirrors the four marked rectangles in the supplied reference.
       // size is relative to the hero character image width; at is relative to the enlarged hidden layer.
-      { label: 'meme.webp', alt: 'Large bust-up portrait detail of the original character', size: 0.56, at: [0.518, 0.144] },
-      { label: 'meme.webp', alt: 'Small close-up detail of the original character hair and face', size: 0.353, at: [0.412, 0.151] },
-      { label: 'meme.webp', alt: 'Close-up detail of the original character trousers and lower body', size: 0.282, at: [0.88, 0.207] },
-      { label: 'meme.webp', alt: 'Close-up detail of the original character sleeve and hand', size: 0.26, at: [0.953, 0.12] },
-    ] as { label: string; alt: string; size: number; at: [number, number] }[],
+      { label: 'meme.webp', alt: 'Large bust-up portrait detail of the original character', size: 0.56, at: [0.518, 0.144], mobile: [0.0765, 0.1803, 0.3343, 0.3439] },
+      { label: 'meme.webp', alt: 'Small close-up detail of the original character hair and face', size: 0.353, at: [0.412, 0.151], mobile: [0.7121, 0.0364, 0.2669, 0.2848] },
+      { label: 'meme.webp', alt: 'Close-up detail of the original character trousers and lower body', size: 0.282, at: [0.88, 0.207], mobile: [0.4483, 0.2152, 0.2654, 0.5424] },
+      { label: 'meme.webp', alt: 'Close-up detail of the original character sleeve and hand', size: 0.26, at: [0.953, 0.12], mobile: [0.0300, 0.3364, 0.2534, 0.2606] },
+    ] as { label: string; alt: string; size: number; at: [number, number]; mobile: [number, number, number, number] }[],
   },
   home: {
     events: { title: 'Event', label: 'schedule' },
