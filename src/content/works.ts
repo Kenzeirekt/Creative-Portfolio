@@ -62,6 +62,5 @@ export const categories: { key: CatKey | 'commissions'; title: string; desc: str
   { key: 'character', title: 'Character Design', desc: 'Characters built from briefs, stories and references.', image: img.leonFinal, to: '/works?cat=character' },
   { key: 'commissions', title: 'Commissions', desc: 'Custom portraits and character work.', image: img.yougesh1, to: '/works?type=commissioned' },
   { key: 'graphic', title: 'Graphic Design', desc: 'Promotional graphics, visual identities and design pieces.', image: img.thankYouCard, to: '/works?cat=graphic' },
-  { key: 'comics', title: 'Comics & Visual Storytelling', desc: 'Sequential art and visual narratives.', to: '/works?cat=comics' },
-  { key: 'motion', title: 'Motion Studies', desc: 'Animation practice — a skill still being learned.', to: '/works?cat=motion' },
+  { key: 'comics', title: 'Comics & Visual Storytelling', desc: 'Sequential art and visual narratives.', image: img.crimsonMistFull, to: '/works?cat=comics' },
 ]

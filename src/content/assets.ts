@@ -33,6 +33,7 @@ export const img = {
   halloween21: A + "original-designs/halloween '21.webp",
   newYears: A + 'original-designs/new years.webp',
   demonfallClan: A + 'original-designs/demonfall clan.webp',
+  crimsonMistFull: A + 'storyboarding/crimsonmistfull.webp',
   doodlebrain: A + 'original-designs/Doodlebrain.webp',
   contactSticker: A + 'fanart/wednesday-addams.webp',
 }

@@ -53,7 +53,7 @@ export default function Home() {
       <section className="blk" data-tone="categories"><SectionHeading title={t.categories.title} label={t.categories.label} />
         <div className="cats">{categories.map((c, i) => (
           <Link key={c.key} to={c.to} className={`cat c${i}`}>
-            <div className="cat-img">{c.image ? <img src={c.image} alt="" loading="lazy" /> : <span className="lab">[image]</span>}</div>
+            <div className="cat-img" style={c.key === 'comics' ? { aspectRatio: '16 / 9' } : undefined}>{c.image ? <img src={c.image} alt="" loading="lazy" /> : <span className="lab">[image]</span>}</div>
             <h3>{String(i + 1).padStart(2, '0')} {c.title}</h3><p className="lab">{c.desc}</p></Link>))}</div></section>
 
       <section className="blk" data-tone="selected"><SectionHeading title={t.selected.title} label={t.selected.label} />
