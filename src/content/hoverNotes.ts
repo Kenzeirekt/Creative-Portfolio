@@ -17,8 +17,8 @@ export const hoverNotes = {
   yoori: "Original sketch made referenced from a friend's roblox avatar, styled in my personal sketchy artstyle.",
   thankyoucard: "Original doodle style thank you card made for personal use.",
   newyears:"Original new years artwork made to celebrate the start of 2021.",
-  halloween21: "Original halloween artwork inspired by Haniel's designs from 'my dress up darling'."
-
+  halloween21: "Original halloween artwork inspired by Haniel's designs from 'my dress up darling'.",
+  demonfallclan: "Original spread artpiece of my group of friend's in game avatars from when we used to play a Demon Slayer inspired game together and all became hashiras in the game."
 
 } as const
 
