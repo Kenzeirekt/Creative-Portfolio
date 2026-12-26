@@ -16,7 +16,9 @@ export function ArtworkItem({ w, onOpen, eager }: { w: Work; onOpen?: () => void
   const triggerRef = useRef<HTMLButtonElement>(null)
   const [noteSide, setNoteSide] = useState<'left' | 'right'>('right')
   const note = w.hoverNote ? hoverNotes[w.hoverNote] : undefined
+  const hasNote = Boolean(note?.trim())
   const positionHoverNote = () => {
+    if (!hasNote) return
     const trigger = triggerRef.current
     if (!trigger) return
     const spaceOnRight = window.innerWidth - trigger.getBoundingClientRect().right
@@ -29,9 +31,9 @@ export function ArtworkItem({ w, onOpen, eager }: { w: Work; onOpen?: () => void
     <figure className="item">
       <button ref={triggerRef} className="artwork-trigger" data-note-side={noteSide} onClick={onOpen} onPointerEnter={positionHoverNote} onFocus={positionHoverNote} aria-label={`Open ${w.title}`} style={{ aspectRatio: `${w.w}/${w.h}` }}>
         <img src={w.src} alt={w.alt} width={w.w} height={w.h} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-        <span className="artwork-hover-note" aria-hidden="true">{note}</span>
+        {hasNote && <span className="artwork-hover-note" aria-hidden="true">{note}</span>}
       </button>
-      {note && <p className="artwork-mobile-note">{note}</p>}
+      {hasNote && <p className="artwork-mobile-note">{note}</p>}
       {meta}
     </figure>)
 }
