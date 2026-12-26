@@ -5,8 +5,8 @@ export const site = {
   titleLines: ['ILLUSTRATION', 'CHARACTER DESIGN'],
   role: 'Illustration / Character Design / Creative Direction',
   tagline: 'Traversing the space between art, design, and technology!',
-  intro: 'Welcome to my creative world.',
-  sub: 'Illustration, character design, visual storytelling and creative experimentation.',
+  intro: 'No templates. No limitations.',
+  sub: 'Creating characters and visual worlds that exist beyond the limits of the canvas.',
   email: 'eemonmukherjee5@gmail.com',
   formEndpoint: '',                     // Uses a mailto draft when no hosted form endpoint is configured.
   technicalPortfolio: 'https://eemonmukherjee.vercel.app/',
