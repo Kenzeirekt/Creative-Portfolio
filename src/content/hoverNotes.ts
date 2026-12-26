@@ -6,7 +6,7 @@ export const hoverNotes = {
   jahsded: 'Commissioned artwork for a client, as per client requests.',
   yougesh1: 'Commissioned artwork of a photo, in a painterly style.',
   yougesh2: 'Commissioned artwork of a cherry blossom tree spread, for a frame banner.',
-  'crimsonm-1': 'Page 1 of a manga that i had planned to continue, but never finished the story writing. First three introductory pages, planning to redo completely in the future with a solid story.',
+  'crimsonm-1': 'Page 1 of a manga that I had written and illustrated, that I am planning to re-write and polish as a proper personal manga project.',
   'crimsonm-2': 'Page 2 of Crimson Mist',
   'crimsonm-3': 'Page 3 of Crimson Mist',
   martialmonk: 'Pen and paper sketch of a monk inspired from Aang (airbender), but with a more generic style. VFX done digitally.',
